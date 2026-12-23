@@ -1,0 +1,131 @@
+name: Linux Build
+
+on:
+  workflow_call:
+    inputs:
+      version:
+        description: Version embedded in and used to name the build artifact.
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version embedded in and used to name the build artifact.
+        required: false
+        type: string
+  push:
+    branches: [ main ]
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write
+  attestations: write
+
+env:
+  USE_BUILD_CACHE: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: 'true'
+
+      - name: Set build version
+        shell: bash
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
+        run: echo "BUILD_VERSION=${INPUT_VERSION:-nightly-$(git rev-parse --short=7 HEAD)}" >> "$GITHUB_ENV"
+
+      - name: Install deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes \
+            libgl1-mesa-dev \
+            libxkbcommon-x11-0 \
+            libxcb-cursor0 \
+            libxcb-icccm4 \
+            libxcb-image0 \
+            libxcb-keysyms1 \
+            libxcb-randr0 \
+            libxcb-render-util0 \
+            libxcb-shape0 \
+            libxcb-sync1 \
+            libxcb-xfixes0 \
+            libxcb-xkb1
+
+      - name: Restore Qt cache
+        id: qt-cache
+        if: env.USE_BUILD_CACHE == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: qt-linux-6.8.3-linux_gcc_64-v2
+
+      - name: Set up Python
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13'
+
+      - name: Install Qt
+        if: steps.qt-cache.outputs.cache-hit != 'true'
+        run: |
+          python -m pip install --require-hashes --only-binary :all: -r buildscripts/aqt-requirements.txt
+          python -m aqt install-qt linux desktop 6.8.3 linux_gcc_64 --outputdir "$RUNNER_TEMP/Qt" --archives qtbase qtsvg qtwayland qttranslations icu -m qtimageformats
+
+      - name: Save Qt cache
+        if: env.USE_BUILD_CACHE == 'true' && steps.qt-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/Qt
+          key: ${{ steps.qt-cache.outputs.cache-primary-key }}
+
+      - name: Set up ccache
+        if: env.USE_BUILD_CACHE == 'true'
+        uses: hendrikmuhs/ccache-action@d13549f86cd58e3d99fb3f66158fef93990948af # v1.2.28
+        with:
+          key: linux
+          max-size: 1G
+
+      - name: Restore CMake build directory
+        id: cmake-cache
+        if: env.USE_BUILD_CACHE == 'true'
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: build/Release-linux-x86_64
+          key: cmake-linux-${{ hashFiles('**/CMakeLists.txt', 'core/cmake/**', 'buildscripts/linux/**') }}-${{ github.run_id }}
+          restore-keys: |
+            cmake-linux-${{ hashFiles('**/CMakeLists.txt', 'core/cmake/**', 'buildscripts/linux/**') }}-
+            cmake-linux-
+
+      - name: Build AppImage
+        run: |
+          if [ "$USE_BUILD_CACHE" = 'true' ]; then
+            export CMAKE_C_COMPILER_LAUNCHER=ccache CMAKE_CXX_COMPILER_LAUNCHER=ccache
+          fi
+          buildscripts/linux/build.sh --qt-dir "$RUNNER_TEMP/Qt" --version "$BUILD_VERSION"
+
+      - name: Save CMake build directory
+        if: always() && env.USE_BUILD_CACHE == 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: build/Release-linux-x86_64
+          key: ${{ steps.cmake-cache.outputs.cache-primary-key }}
+
+      - name: Attest build provenance
+        if: startsWith(github.ref, 'refs/tags/') && !github.event.repository.private
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: build/*.AppImage
+
+      - name: Upload AppImage
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Betacraft-${{ env.BUILD_VERSION }}-linux-amd64
+          path: build/*.AppImage
+          if-no-files-found: error

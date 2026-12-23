@@ -1,0 +1,39 @@
+<RCC>
+    <qresource prefix="/java">
+        <file alias="java_repo.json">../../core/assets/java/java_repo.json</file>
+        <file alias="javaver.jar">../../core/assets/java/javaver.jar</file>
+    </qresource>
+    <qresource prefix="/assets">
+        <file alias="logo.png">../assets/logo.png</file>
+        <file alias="icon-macos-dark.png">../assets/icon-macos-dark.png</file>
+        <file alias="favicon.ico">../assets/favicon.ico</file>
+        <file alias="instance_default.png">../assets/instance_default.png</file>
+        <file alias="stone.png">../assets/stone.png</file>
+        <file alias="unknown_pack.png">../assets/unknown_pack.png</file>
+    </qresource>
+    <qresource prefix="/icons">
+        <file alias="legacyfix.svg">../assets/icons/legacyfix.svg</file>
+    </qresource>
+    <qresource prefix="/icons/loaders">
+        <file alias="fabric.png">../assets/icons/loaders/fabric.png</file>
+        <file alias="forge.svg">../assets/icons/loaders/forge.svg</file>
+        <file alias="neoforge.png">../assets/icons/loaders/neoforge.png</file>
+        <file alias="ornithe.png">../assets/icons/loaders/ornithe.png</file>
+        <file alias="risugami.png">../assets/icons/loaders/risugami.png</file>
+    </qresource>
+    <qresource prefix="/fonts/jbmono">
+        <file alias="JetBrainsMonoNL-Regular.ttf">../assets/fonts/jbmono/JetBrainsMonoNL-Regular.ttf</file>
+    </qresource>
+    <qresource prefix="/lang">
+        <file alias="languages.json">../assets/lang/languages.json</file>
+        <file alias="en-GB.json">../assets/lang/en-GB.json</file>
+        <file alias="en-US.json">../assets/lang/en-US.json</file>
+        <file alias="pl-PL.json">../assets/lang/pl-PL.json</file>
+        <file alias="ru-RU.json">../assets/lang/ru-RU.json</file>
+    </qresource>
+    <qresource prefix="/">
+        <file alias="CONTRIBUTORS.md">../../CONTRIBUTORS.md</file>
+        <file alias="LICENSE">../../LICENSE</file>
+        <file alias="THIRD_PARTY_NOTICES.txt">../../THIRD_PARTY_NOTICES.txt</file>
+    </qresource>
+</RCC>

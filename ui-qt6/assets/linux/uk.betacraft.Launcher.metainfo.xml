@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>uk.betacraft.Launcher</id>
+  <name>Betacraft</name>
+  <summary>Launcher for legacy Minecraft</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <launchable type="desktop-id">betacraft-launcher.desktop</launchable>
+  <categories>
+    <category>Game</category>
+  </categories>
+</component>

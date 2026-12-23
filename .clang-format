@@ -1,0 +1,56 @@
+Language: Cpp
+BasedOnStyle: LLVM
+
+TabWidth: 4
+UseTab: Never
+IndentWidth: 4
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+NamespaceIndentation: None
+IndentCaseLabels: true
+
+AlignAfterOpenBracket: false
+BinPackArguments: false
+Cpp11BracedListStyle: true
+
+ColumnLimit: 180
+InsertNewlineAtEOF: true
+
+DerivePointerAlignment: false
+PointerAlignment: Right
+ReferenceAlignment: Pointer
+
+AlignOperands: true
+AlwaysBreakTemplateDeclarations: Yes
+BreakConstructorInitializers: AfterColon
+ConstructorInitializerIndentWidth: 4
+
+BreakBeforeBraces: Custom
+BraceWrapping:
+  SplitEmptyFunction: true
+  SplitEmptyRecord: true
+  SplitEmptyNamespace: true
+
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: true
+
+MaxEmptyLinesToKeep: 1
+KeepEmptyLinesAtTheStartOfBlocks: false
+SpaceAfterCStyleCast: true
+
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+IncludeIsMainRegex: '$'
+IncludeCategories:
+  - Regex: '^<([a-z_]+|c[a-z]+|[a-z]+\.h)>'
+    Priority: 1
+  - Regex: '^<Q[A-Za-z0-9_]+>'
+    Priority: 2
+  - Regex: '^<Qt[A-Za-z0-9_/]+>'
+    Priority: 2
+  - Regex: '^<.*>'
+    Priority: 3
+  - Regex: '^".*"'
+    Priority: 4

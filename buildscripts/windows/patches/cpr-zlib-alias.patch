@@ -1,0 +1,16 @@
+diff --git a/cmake/zlib_external.cmake b/cmake/zlib_external.cmake
+index e39eeab..ee92363 100644
+--- a/cmake/zlib_external.cmake
++++ b/cmake/zlib_external.cmake
+@@ -16,7 +16,8 @@ FetchContent_MakeAvailable(zlib)
+ 
+ # Fix Windows zlib dll names from "zlibd1.dll" to "zlib.dll":
+ if(WIN32)
+-    set_target_properties(zlib PROPERTIES OUTPUT_NAME "zlib")
+-    set_target_properties(zlib PROPERTIES DEBUG_POSTFIX "")
+-    set_target_properties(zlib PROPERTIES SUFFIX ".dll")
++    set_target_properties(zlib-ng PROPERTIES
++        OUTPUT_NAME "zlib"
++        DEBUG_POSTFIX ""
++        SUFFIX ".dll")
+ endif()

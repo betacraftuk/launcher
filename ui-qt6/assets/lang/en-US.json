@@ -1,0 +1,662 @@
+{
+  "tabs": {
+    "instances": "Instances",
+    "server_list": "Server List",
+    "settings": "Settings",
+    "news": "News",
+    "about": "About"
+  },
+  "instance": {
+    "edit": {
+      "title": "Edit instance '%1'",
+      "tab": {
+        "appearance": {
+          "title": "Appearance",
+          "name": "Instance name",
+          "display": {
+            "title": "Display",
+            "window_size": "Window size:",
+            "options": {
+              "maximize": "Maximize",
+              "fullscreen": "Fullscreen"
+            }
+          },
+          "launcher_behavior": {
+            "title": "Launcher behavior"
+          },
+          "icon": {
+            "title": "Icon",
+            "browse": {
+              "prompt": {
+                "title": "Select an icon",
+                "format": "Image files %1"
+              }
+            },
+            "actions": {
+              "change": "Change icon",
+              "reset": "Reset icon"
+            }
+          },
+          "options": {
+            "game_log": "Game log",
+            "keep_open": "Keep the launcher open"
+          }
+        },
+        "game": {
+          "title": "Game",
+          "list": {
+            "column": {
+              "name": "Name",
+              "version": "Version"
+            },
+            "jar_mods": "Jar mods",
+            "core_mods": "Core mods",
+            "mods": "Mods",
+            "no_jar_mods": "No jar mods installed",
+            "no_core_mods": "No core mods installed",
+            "no_mods": "No mods installed",
+            "latest": "Latest (%1)",
+            "auto_update": "Recommended (auto-update)",
+            "loader_core": "Loader",
+            "mappings": "Mappings",
+            "not_installed": "Downloaded on next launch"
+          },
+          "actions": {
+            "install_loader": "Install loader",
+            "change_loader": "Change loader",
+            "change_version": "Change version",
+            "remove": "Remove",
+            "move_up": "Move up",
+            "move_down": "Move down",
+            "add_to_jar": "Add to jar",
+            "replace_jar": "Replace jar",
+            "add_mod": "Add mods",
+            "mods_folder": "Mods folder",
+            "add_to_jar_dialog_title": "Select file to add to client jar",
+            "replace_jar_dialog_title": "Select file to replace the client jar with",
+            "add_mod_dialog_title": "Select mods to add",
+            "add_component": "Add component",
+            "edit_component": "Edit component",
+            "add_component_dialog_title": "Select JSON components to add"
+          },
+          "version_dialog": {
+            "title": "%1 version",
+            "label": "Version:"
+          },
+          "component_invalid": {
+            "title": "Invalid component",
+            "text": "%1 is not a valid JSON component."
+          },
+          "jar_mod_detected": {
+            "title": "Jar mods detected",
+            "text": "The following files are likely jar mods rather than regular mods:\n\n%1\n\nAdd them to the jar instead?"
+          },
+          "core_mod_detected": {
+            "title": "Core mods detected",
+            "text": "The following files are Forge core mods rather than regular mods:\n\n%1\n\nAdd them as core mods instead?"
+          },
+          "loader_removed": {
+            "title": "Loader removed",
+            "text": "%1 is not available for Minecraft %2 and was removed from this instance."
+          }
+        },
+        "java": {
+          "title": "Java",
+          "install": {
+            "title": "Java installation",
+            "info": {
+              "vendor": "<b>Vendor:</b> %1",
+              "arch": "<b>Arch:</b> %1",
+              "path": "<b>Path:</b> %1",
+              "version": "<b>Version:</b> %1",
+              "to_be_downloaded": "<b>To be downloaded</b>"
+            },
+            "custom": {
+              "title": "Select Java for instance '%1'",
+              "actions": {
+                "refresh": "Refresh",
+                "manage": "Manage Java installs",
+                "confirm": "Confirm"
+              }
+            },
+            "actions": {
+              "set_custom": "Set custom"
+            },
+            "options": {
+              "use_default": "Use default Java installation for chosen version"
+            }
+          },
+          "memory": {
+            "title": "Memory",
+            "min": "Minimum allocated memory:",
+            "max": "Maximum allocated memory:",
+            "notice": "<u>Minimum memory must be lower than maximum memory or equal</u>",
+            "actions": {
+              "reset": "Reset to default"
+            }
+          },
+          "jvm": {
+            "title": "JVM arguments",
+            "options": {
+              "separator": "Separate arguments with newlines instead of spaces"
+            }
+          }
+        },
+        "discord": {
+          "title": "RPC",
+          "override": "Override launcher defaults"
+        },
+        "logs": {
+          "title": "Logs",
+          "current": "Current",
+          "not_running": "Game not running",
+          "options": {
+            "wrap": "Wrap",
+            "color": "Color",
+            "compact_time": "Compact time"
+          },
+          "actions": {
+            "copy": "Copy"
+          }
+        },
+        "legacyfix": {
+          "title": "LegacyFix",
+          "disable": "Disable LegacyFix"
+        },
+        "options": {
+          "title": "Misc",
+          "account_override": {
+            "title": "Override default account"
+          },
+          "custom_pvn": {
+            "title": "Custom PVN"
+          },
+          "join_server": {
+            "title": "Join server on launch"
+          },
+          "advanced": {
+            "title": "Advanced",
+            "customize_json": "Customize JSON",
+            "restore_json": "Restore JSON",
+            "edit_json": "Edit JSON"
+          }
+        }
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "save": "Save"
+      },
+      "loader_dialog": {
+        "title": "Install a mod loader for %1",
+        "loading": "Checking available loaders...",
+        "none_available": "No mod loaders are available for Minecraft %1.",
+        "loader": "Loader:",
+        "version": "Version:",
+        "auto_update": "Auto-update to the recommended version",
+        "install": "Install",
+        "recommended": "%1 (recommended)"
+      }
+    },
+    "version": {
+      "list": {
+        "column": {
+          "version": "Version",
+          "type": "Type",
+          "release_date": "Released"
+        },
+        "load_failed": "Couldn't load the version list.\nCheck your internet connection."
+      },
+      "filter": {
+        "phase": {
+          "title": "Phase",
+          "pre_classic": "Pre-Classic",
+          "classic": "Classic",
+          "indev": "Indev",
+          "infdev": "Infdev",
+          "alpha": "Alpha",
+          "beta": "Beta",
+          "stable": "Full release",
+          "oddballs": "Oddballs"
+        },
+        "type": {
+          "title": "Type",
+          "release": "Release",
+          "snapshot": "Snapshot",
+          "special": "Special",
+          "april_fools": "April Fools"
+        },
+        "rereleases": "Re-releases"
+      },
+      "search_placeholder": "Search versions"
+    },
+    "create": {
+      "title": "Create a new instance",
+      "group": {
+        "label": "Group:",
+        "no_group": "<no group>",
+        "name_placeholder": "New group name",
+        "actions": {
+          "add": "Add group",
+          "cancel": "Cancel"
+        }
+      },
+      "name": "Name:",
+      "failed": "Couldn't create the instance: %1",
+      "actions": {
+        "create": "Create",
+        "create_and_edit": "Create and edit >"
+      }
+    },
+    "view": {
+      "crashed": "Crashed",
+      "actions": {
+        "add_group": {
+          "title": "Add a new group",
+          "text": "Group name:",
+          "add": "Add",
+          "cancel": "Cancel"
+        },
+        "rename_group": {
+          "title": "Rename group '%1'",
+          "text": "New group name:",
+          "confirm": "Confirm",
+          "cancel": "Cancel"
+        },
+        "remove_group": {
+          "title": "Remove group '%1'",
+          "text": "How to remove the group?",
+          "options": {
+            "just_group": "Delete just the group",
+            "group_instances": "Delete the group and its instances",
+            "group_instances_files": "Delete the group, its instances, and their files on disk"
+          },
+          "confirm": "Confirm",
+          "cancel": "Cancel"
+        },
+        "rename_instance": {
+          "title": "Rename '%1'",
+          "text": "New name:",
+          "rename_dir": "Also rename the instance directory",
+          "dir_conflict": "A directory with that name already exists.",
+          "confirm": "Confirm",
+          "cancel": "Cancel"
+        },
+        "remove_instance": {
+          "title": "Remove '%1'",
+          "text": "Are you sure you want to remove this instance?",
+          "delete_files": "Also delete all files of this instance on disk (irreversibly)",
+          "confirm": "Remove",
+          "cancel": "Cancel"
+        }
+      },
+      "tooltip": {
+        "add": "Create new instance",
+        "add_group": "Add new group",
+        "open_folder": "Open instance folder",
+        "edit": "Edit",
+        "remove": "Remove",
+        "import": "Import instance"
+      },
+      "join_banner": "Select an instance with version \"%1\" to join \"%2\".",
+      "menu": {
+        "play": "Play",
+        "play_menu": {
+          "join_server": "Join server",
+          "demo": "Play in demo mode"
+        },
+        "open_folder": "Open instance folder",
+        "edit": "Edit",
+        "clone": "Clone",
+        "export": "Export",
+        "rename": "Rename",
+        "remove": "Remove",
+        "new_group": "Add new group",
+        "import": "Import instance"
+      },
+      "import": {
+        "title": "Import instance",
+        "filter": "Instance exports (*.zip)",
+        "progress": "Importing instance...",
+        "unsupported_format": "This file isn't a MultiMC or Prism Launcher instance export.",
+        "unknown_version": "Minecraft version \"%1\" isn't available in Betacraft.",
+        "failed": "The instance couldn't be imported.",
+        "loader_version": "Loader version %1 wasn't found, so the recommended version will be used.",
+        "unsupported_components": "These components aren't supported and were skipped:\n%1"
+      }
+    }
+  },
+  "settings": {
+    "discord": {
+      "title": "Discord RPC",
+      "enabled": "Enabled",
+      "general": "General",
+      "server": "Server",
+      "details": "Details:",
+      "state": "State:",
+      "placeholders": "Placeholders:",
+      "show_playtime": "Playtime",
+      "show_account": "Active account",
+      "show_address": "Server address",
+      "preview_elapsed": "%1 elapsed",
+      "hidden_server": "a server",
+      "default_details": "{instance}",
+      "default_state": "Minecraft {version}",
+      "default_server_state": "Playing on {server}"
+    },
+    "launcher": {
+      "title": "Launcher",
+      "language": "Language",
+      "theme": "Theme",
+      "auto_update": "Automatically check for updates",
+      "crash_reports": "Send crash reports",
+      "crash_reports_tooltip": "Sends anonymous reports when the launcher crashes."
+    },
+    "java": {
+      "title": "Java",
+      "installations": {
+        "download": "Download Java:",
+        "column": {
+          "major": "Major",
+          "version": "Full version",
+          "arch": "Architecture",
+          "vendor": "Vendor",
+          "path": "Location on disk"
+        },
+        "add_title": "Import Java installation",
+        "actions": {
+          "copy_path": "Copy path to Java executable",
+          "copy_all_info": "Copy all installation info",
+          "add": "Add",
+          "remove": "Remove",
+          "download": "Download",
+          "cancel": "Cancel",
+          "refresh": "Refresh"
+        },
+        "status": {
+          "downloading": "Downloading...",
+          "extracting": "Extracting..."
+        }
+      }
+    },
+    "accounts": {
+      "title": "Accounts",
+      "tooltip": {
+        "add": "Add account",
+        "refresh": "Refresh account token",
+        "remove": "Remove account",
+        "manage_skins": "Manage skins & capes"
+      },
+      "list": {
+        "column": {
+          "mc_username": "Username",
+          "xbox_tag": "Xbox tag",
+          "uuid": "UUID"
+        },
+        "actions": {
+          "copy_mc_username": "Copy Minecraft username",
+          "copy_xbox_tag": "Copy Xbox gamer tag",
+          "copy_mc_uuid": "Copy Minecraft UUID",
+          "copy_all_info": "Copy all info"
+        }
+      },
+      "empty": {
+        "title": "No accounts yet",
+        "description": "Sign in with a Microsoft account that owns Minecraft.",
+        "add": "Add account"
+      },
+      "prompt": {
+        "fail": {
+          "refresh": "Failed to authenticate account '%1', most likely the session expired. Sign in again.",
+          "unavailable": "Failed to authenticate account '%1' because Microsoft's auth system is temporarily unavailable. You might be unable to join servers.",
+          "offline": "Failed to authenticate account '%1' because you're offline.",
+          "generic": "Failed to authenticate%1",
+          "unknown": "Failed to authenticate for an unknown reason: %1. Inspect betacraft.log for a possible clue why. Report contents of the log file to developers if in doubt."
+        },
+        "refresh": {
+          "title": "Microsoft account",
+          "heading": "Refreshing %1",
+          "heading_count": "Refreshing %1 (%2 of %3)"
+        },
+        "microsoft": {
+          "title": "Link a Microsoft account",
+          "instruction1": "To proceed, open up:",
+          "instruction2": "and authenticate by typing in this code:",
+          "time_remaining": "Time remaining: %1",
+          "status": {
+            "requesting_code": "Requesting login code...",
+            "waiting_for_user": "Waiting for user to log in...",
+            "authenticating_microsoft": "Authenticating with Microsoft...",
+            "authenticating_xbox_live": "Authenticating with Xbox Live...",
+            "authenticating_minecraft": "Authenticating with Minecraft...",
+            "fetching_xbox_profile": "Fetching Xbox profile...",
+            "fetching_minecraft_profile": "Fetching Minecraft profile...",
+            "complete": "Login complete.",
+            "expired": "Login code expired.",
+            "canceling": "Canceling login..."
+          },
+          "actions": {
+            "copy": "Copy code"
+          }
+        }
+      }
+    }
+  },
+  "about": {
+    "tabs": {
+      "about": "About",
+      "credits": "Credits",
+      "license": "License"
+    },
+    "links": {
+      "website": "Website",
+      "github": "GitHub",
+      "discord": "Discord",
+      "patreon": "Patreon"
+    }
+  },
+  "server_list": {
+    "tooltip": {
+      "refresh": "Refresh server list",
+      "add_server": "Add local server"
+    },
+    "filter": {
+      "search_placeholder": "Search servers",
+      "version_all": "All versions",
+      "category": {
+        "all": "All phases",
+        "classic": "Classic",
+        "indev": "Indev",
+        "infdev": "Infdev",
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "release": "Release"
+      }
+    },
+    "status": {
+      "loading": "Loading server list..."
+    },
+    "favorites": "Favorites",
+    "entry": {
+      "join": "Join",
+      "link_instance": "Link with instance",
+      "unlink_instance": "Unlink instance \"%1\"",
+      "favorite": "Favorite",
+      "unfavorite": "Unfavorite",
+      "copy_address": "Copy server address",
+      "copy_info": "Copy server info",
+      "edit": "Edit",
+      "remove": "Remove",
+      "online_mode": "Online mode",
+      "offline_mode": "Offline mode",
+      "no_player_data": "<no player data available>",
+      "modded_version": "%1 (modded)",
+      "join_modded_unsupported": "Joining modded servers is unsupported by this version of the Betacraft launcher. Please update.",
+      "star_add": "Add to favorites",
+      "star_remove": "Remove from favorites",
+      "open_link": {
+        "title": "Open link",
+        "text": "Do you want to open this URL in your browser?\n\n%1"
+      }
+    },
+    "add_local": {
+      "add_title": "Add local server",
+      "edit_title": "Edit local server",
+      "name": "Name: <span style='color: red;'>*</span>",
+      "name_placeholder": "My Server",
+      "address": "Address: <span style='color: red;'>*</span>",
+      "address_placeholder": "play.example.com",
+      "description": "Description:",
+      "description_placeholder": "Optional description",
+      "icon": "Icon:",
+      "icon_select_title": "Select icon",
+      "version": "Version: <span style='color: red;'>*</span>",
+      "error_title": "Error",
+      "image_error": "Could not load the selected image.",
+      "validation_title": "Validation",
+      "address_required": "Server address is required.",
+      "version_required": "Please select a version.",
+      "actions": {
+        "add": "Add server",
+        "save": "Save",
+        "cancel": "Cancel",
+        "choose_icon": "Choose PNG"
+      }
+    }
+  },
+  "launching": {
+    "fail": "Failed to launch!\n Hint: %1",
+    "java_download_fail": "Failed to download default Java %1 (%2) for Minecraft version %3"
+  },
+  "onboarding": {
+    "language": {
+      "title": "Language",
+      "description": "Choose your language. Translations might not be 100% accurate.",
+      "column": {
+        "name": "Language",
+        "code": "Code"
+      }
+    },
+    "preferences": {
+      "title": "Preferences",
+      "description": "You can change these later in Settings.",
+      "auto_update": {
+        "label": "Automatically check for updates",
+        "description": "You'll be asked before installation."
+      },
+      "crash_reports": {
+        "label": "Send crash reports",
+        "description": "Sends anonymous reports when the launcher crashes."
+      }
+    },
+    "migration": {
+      "title": "Migrate",
+      "description": "Bring your instances and accounts over from launchers you've used before.",
+      "add_installation_picker_title": "Choose a %1 installation",
+      "column": {
+        "version": "Version",
+        "uuid": "UUID",
+        "location": "Path",
+        "status": "Status"
+      },
+      "status": {
+        "found": "Found",
+        "missing": "Not found"
+      },
+      "empty": {
+        "missing": {
+          "title": "No installation found",
+          "description": "If it's somewhere else, you can add it manually."
+        },
+        "nothing": {
+          "title": "Nothing to migrate",
+          "description": "This installation has no instances or accounts."
+        }
+      },
+      "issues": {
+        "title": "Some instances need attention",
+        "failed": "These instances couldn't be migrated and were left untouched:\n%1",
+        "incomplete": "These instances were migrated, but some of their components or files weren't:\n%1"
+      },
+      "actions": {
+        "add_installation": "Add installation",
+        "remove_installation": "Remove installation"
+      },
+      "options": {
+        "instances": "Instances",
+        "microsoft_accounts": "Accounts",
+        "move": "Delete originals after migrating (irreversible)"
+      }
+    },
+    "accounts": {
+      "title": "Accounts",
+      "description": "You can add an account now, or later from Settings."
+    },
+    "progress": {
+      "title": "Preparing migration..."
+    },
+    "actions": {
+      "back": "Back",
+      "next": "Next",
+      "finish": "Finish"
+    }
+  },
+  "bottom_bar": {
+    "actions": {
+      "play": "Play",
+      "kill": "Kill"
+    },
+    "status": {
+      "running": "Running...",
+      "played_for": "Played for %1",
+      "group_instances": "Instances: %1",
+      "launch_stages": {
+        "preparing": "Preparing...",
+        "launching": "Launching...",
+        "downloading": "Downloading...",
+        "failed": "Failed!"
+      }
+    },
+    "kill_dialog": {
+      "title": "Kill game?",
+      "text": "Are you sure you want to kill '%1'? Any unsaved progress will be lost."
+    }
+  },
+  "status": {
+    "loading": "Loading...",
+    "download_progress": "Downloading: %1 / %2",
+    "java_downloading": "Downloading Java...",
+    "java_download_progress": "Downloading Java: %1 / %2",
+    "changelog_failed": "Couldn't load the changelog."
+  },
+  "offline": {
+    "title": "You're offline",
+    "text": "Some features won't be available until the connection is restored."
+  },
+  "support": {
+    "title": "Enjoying Betacraft?",
+    "text": "Betacraft is free.\nYou can support its development on Patreon!",
+    "actions": {
+      "open": "Patreon",
+      "never": "Don't show again"
+    }
+  },
+  "updater": {
+    "available": {
+      "title": "Update available",
+      "text": "Version %1 is available (current: %2).\n\nDownload and restart to update?",
+      "move_required": "Version %1 is available (current: %2).\n\nYou need to move Betacraft out of Downloads to update automatically.",
+      "not_writable": "Version %1 is available (current: %2).\n\nBetacraft can't update in this folder."
+    },
+    "downloading": {
+      "title": "Updating Betacraft",
+      "text": "Downloading update...",
+      "cancel": "Cancel"
+    },
+    "failed": {
+      "title": "Update failed",
+      "download": "Couldn't download the update.",
+      "install": "Couldn't install the update.",
+      "relaunch": "Updated, but couldn't restart. Please reopen Betacraft."
+    }
+  }
+}

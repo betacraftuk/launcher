@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LauncherSettingsWidget</class>
+ <widget class="QWidget" name="LauncherSettingsWidget">
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QGroupBox" name="themeGroup">
+     <property name="title">
+      <string>theme</string>
+     </property>
+     <layout class="QVBoxLayout" name="themeLayout">
+      <item>
+       <widget class="QComboBox" name="themeCombo"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="languageGroup">
+     <property name="title">
+      <string>language</string>
+     </property>
+     <layout class="QVBoxLayout" name="languageLayout">
+      <item>
+       <widget class="QComboBox" name="languageCombo"/>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="autoUpdateCheckbox">
+     <property name="text">
+      <string>auto_update</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QCheckBox" name="crashReportsCheckbox">
+     <property name="toolTip">
+      <string>crash_reports_tooltip</string>
+     </property>
+     <property name="text">
+      <string>crash_reports</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <spacer name="bottomSpacer">
+     <property name="orientation">
+      <enum>Qt::Vertical</enum>
+     </property>
+     <property name="sizeHint" stdset="0">
+      <size>
+       <width>20</width>
+       <height>40</height>
+      </size>
+     </property>
+    </spacer>
+   </item>
+  </layout>
+ </widget>
+</ui>

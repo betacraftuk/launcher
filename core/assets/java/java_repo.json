@@ -1,0 +1,310 @@
+[
+	{
+		"major_version": 25,
+		"full_version": "25.0.5.1",
+		"vendor": "Azul",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_64",
+				"hash": "4ae346d20f19714f6614b7f51ad4b12894f82c20",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-win_x64.zip"
+			},
+			{
+				"os": "windows",
+				"arch": "aarch64",
+				"hash": "fb7682d262cdd23809cc59d271d89b971bcb1ba9",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-win_aarch64.zip"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_64",
+				"hash": "99cd59d0bce2c6e661c6318ce53727c25b538d32",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-linux_x64.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "aarch64",
+				"hash": "480a08328a83301d63dd0fac6b62633adf12728f",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-linux_aarch64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "x86_64",
+				"hash": "802ba642e724751bb87a3e75bbae5bc12a71f1e1",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-linux_musl_x64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "aarch64",
+				"hash": "e64d0ef0dd326dcba9392b36566f03aae1520074",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-linux_musl_aarch64.tar.gz"
+			},
+			{
+				"os": "macos",
+				"arch": "x86_64",
+				"hash": "2933d1f98ed1415e9aa56bfe76e21df169a69d1b",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-macosx_x64.zip"
+			},
+			{
+				"os": "macos",
+				"arch": "aarch64",
+				"hash": "7e4ba0f69e1c082f581cafddb3c28c79c7cdc98a",
+				"url": "https://cdn.azul.com/zulu/bin/zulu25.38.201-ca-jre25.0.5.1-macosx_aarch64.zip"
+			}
+		]
+	},
+	{
+		"major_version": 21,
+		"full_version": "21.0.13.1",
+		"vendor": "Azul",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_64",
+				"hash": "eeda628d47d999317a8d4b98d296d69a4a17358e",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-win_x64.zip"
+			},
+			{
+				"os": "windows",
+				"arch": "aarch64",
+				"hash": "eb33291dafb2a911ce408dd50d7fb0342b62d0cb",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-win_aarch64.zip"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_64",
+				"hash": "741a0bdf4432068daef2df2a1fd070047ad61596",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-linux_x64.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "aarch64",
+				"hash": "f23c5fb62cc1e68be76bfde3f13b3c3943de4f1c",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-linux_aarch64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "x86_64",
+				"hash": "40ff170da6f11dd454c25b27209a58bb0229dc9c",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-linux_musl_x64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "aarch64",
+				"hash": "a5e8c34409d8655957a7330066e867c522fd0abc",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-linux_musl_aarch64.tar.gz"
+			},
+			{
+				"os": "macos",
+				"arch": "x86_64",
+				"hash": "5395fe4915a1e07294974f37567195eaf8022f71",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-macosx_x64.zip"
+			},
+			{
+				"os": "macos",
+				"arch": "aarch64",
+				"hash": "5151a8d632a063ea67b7a018c4522b203e57cc72",
+				"url": "https://cdn.azul.com/zulu/bin/zulu21.54.201-ca-jre21.0.13.1-macosx_aarch64.zip"
+			}
+		]
+	},
+	{
+		"major_version": 17,
+		"full_version": "17.0.21.1",
+		"vendor": "Azul",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_64",
+				"hash": "8f60cb55034e5d5ca6c0d34824d098126c0219a9",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-win_x64.zip"
+			},
+			{
+				"os": "windows",
+				"arch": "x86_32",
+				"hash": "abd7e8c5585a4682faf849dbf3b90739348a2dd9",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-win_i686.zip"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_64",
+				"hash": "6490dd71f4bf2b43d244cf03b7e3be5b98b45d5c",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_x64.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_32",
+				"hash": "ad1079968701d2b64eae78f5c493aec688ea52d4",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_i686.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "aarch64",
+				"hash": "d9787fa0098cf2287e8e14b39fe357ebc81650c2",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_aarch64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "x86_64",
+				"hash": "5e833cba920dad2a709a3e7f8680110489d328b8",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_musl_x64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "aarch64",
+				"hash": "f6d93af2e61b03e40129d0ca1f8ec3ea6c108cd4",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-linux_musl_aarch64.tar.gz"
+			},
+			{
+				"os": "macos",
+				"arch": "x86_64",
+				"hash": "2854c13b8b9c653b30ef6aeb7eadb7bf5f8f93ce",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-macosx_x64.zip"
+			},
+			{
+				"os": "macos",
+				"arch": "aarch64",
+				"hash": "33b19e42e0967873505bfce197afaa8657ea3436",
+				"url": "https://cdn.azul.com/zulu/bin/zulu17.70.201-ca-jre17.0.21.1-macosx_aarch64.zip"
+			}
+		]
+	},
+	{
+		"major_version": 8,
+		"full_version": "1.8.0_514",
+		"vendor": "Azul",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_64",
+				"hash": "5142a768facd1479dc14a8e1432556dfb14d83dd",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-win_x64.zip"
+			},
+			{
+				"os": "windows",
+				"arch": "x86_32",
+				"hash": "d84f01e8207bb8a94adf5450c1d83733f68b9dc8",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-win_i686.zip"
+			},
+			{
+				"os": "macos",
+				"arch": "x86_64",
+				"hash": "6d71bd5af9f63d71b6d4bbdc70d75eb9fc60659b",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-macosx_x64.zip"
+			},
+			{
+				"os": "macos",
+				"arch": "aarch64",
+				"hash": "4fc56bd4f5e5cb10e9f0aa21f2b07e64569b36d8",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-macosx_aarch64.zip"
+			},
+			{
+				"os": "alpine",
+				"arch": "x86_64",
+				"hash": "13a8c4eb32b71bb2d4785ed340ee0e05e50d779e",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_musl_x64.tar.gz"
+			},
+			{
+				"os": "alpine",
+				"arch": "aarch64",
+				"hash": "612871392ff32d004801475ceac6ca3113b05c0c",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_musl_aarch64.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_64",
+				"hash": "cd7dd9d024193a692883ea697abc6cadad09967e",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_x64.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_32",
+				"hash": "a538a78cf912100c0e3f64222af371f2a5623826",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_i686.tar.gz"
+			},
+			{
+				"os": "linux",
+				"arch": "aarch64",
+				"hash": "32e54300b005dacf09c215e88b13fb39491fe973",
+				"url": "https://cdn.azul.com/zulu/bin/zulu8.98.0.201-ca-jre8.0.514-linux_aarch64.tar.gz"
+			}
+		]
+	},
+	{
+		"major_version": 8,
+		"full_version": "1.8.0_51",
+		"vendor": "Oracle",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_32",
+				"hash": "068d1adeaab9c72beed47c4d6dac3786c1b20406",
+				"url": "https://archive.org/download/Java_8_update_51/jre-8u51-windows-x32.zip"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_32",
+				"hash": "cd89f319b2ba991db9ea3eb831b3e5d21f3a7cfb",
+				"url": "https://archive.org/download/Java_8_update_51/jre-8u51-linux-i586.tar.gz"
+			}
+		]
+	},
+	{
+		"major_version": 8,
+		"full_version": "1.8.0_51",
+		"vendor": "Azul",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_64",
+				"hash": "5ec17ddb013d35e19ae01458baf9008c9f6b4d24",
+				"url": "https://cdn.azul.com/zulu/bin/zulu1.8.0_51-8.8.0.3-win64.zip"
+			},
+			{
+				"os": "macos",
+				"arch": "x86_64",
+				"hash": "e8ab4de5ca47dcc54c5f3890a798b50bb52c0575",
+				"url": "https://cdn.azul.com/zulu/bin/zulu1.8.0_51-8.8.0.3-macosx.zip"
+			},
+			{
+				"os": "linux",
+				"arch": "x86_64",
+				"hash": "30bf7b06dfb11233a6c8b200ed770960af852a72",
+				"url": "https://cdn.azul.com/zulu/bin/zulu1.8.0_51-8.8.0.3-x86lx64.zip"
+			}
+		]
+	},
+	{
+		"major_version": 6,
+		"full_version": "1.6.0_07",
+		"vendor": "Sun",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_32",
+				"hash": "ad85bb966e1c0c3db4779063ca092cd74ffb7478",
+				"url": "https://archive.org/download/Java_6_update_7/jre-6u7-windows-i586.zip"
+			}
+		]
+	},
+	{
+		"major_version": 5,
+		"full_version": "1.5.0_22",
+		"vendor": "Sun",
+		"platforms": [
+			{
+				"os": "windows",
+				"arch": "x86_64",
+				"hash": "afc44c238d2ac176c43fc0814b04ddd2f4e6f4e0",
+				"url": "https://archive.org/download/Java_5_update_22/jre1.5.0_22-windows-x64.zip"
+			},
+			{
+				"os": "windows",
+				"arch": "x86_32",
+				"hash": "d01e314d93dd4e524bddef5dc76a4222b46ff7d2",
+				"url": "https://archive.org/download/Java_5_update_22/jre1.5.0_22-windows-i586.zip"
+			}
+		]
+	}
+]

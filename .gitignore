@@ -1,0 +1,11 @@
+.vs
+.idea
+.vscode
+.cache
+
+CMakeFiles
+cmake-build-release
+cmake-build-debug
+build/
+
+.DS_Store

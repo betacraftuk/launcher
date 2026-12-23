@@ -1,0 +1,471 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>DiscordRpcWidget</class>
+ <widget class="QWidget" name="DiscordRpcWidget">
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>8</number>
+   </property>
+   <property name="sizeConstraint">
+    <enum>QLayout::SetMinimumSize</enum>
+   </property>
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QCheckBox" name="enabledCheckbox">
+     <property name="text">
+      <string>enabled</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QWidget" name="body">
+     <layout class="QVBoxLayout" name="bodyLayout">
+      <property name="spacing">
+       <number>8</number>
+      </property>
+      <property name="margin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QTabWidget" name="modeTabs">
+       <widget class="QWidget" name="generalPage">
+        <attribute name="title">
+         <string>general</string>
+        </attribute>
+        <layout class="QFormLayout" name="generalLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="generalDetailsLabel">
+          <property name="text">
+           <string>details</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="generalDetailsEdit"/>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="generalStateLabel">
+          <property name="text">
+           <string>state</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="generalStateEdit"/>
+        </item>
+        <item row="2" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="generalOptionsLayout">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QCheckBox" name="generalPlaytimeCheckbox">
+              <property name="text">
+               <string>show_playtime</string>
+              </property>
+             </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="generalAccountCheckbox">
+              <property name="text">
+               <string>show_account</string>
+              </property>
+             </widget>
+          </item>
+          <item>
+           <spacer name="generalOptionsSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item row="3" column="0" colspan="2">
+         <widget class="QFrame" name="generalSeparator">
+          <property name="frameShape">
+           <enum>QFrame::HLine</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Sunken</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="generalPlaceholdersLayout">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="generalPlaceholdersLabel">
+            <property name="text">
+             <string>placeholders</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="generalInstancePlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{instance}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="generalVersionPlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{version}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="generalPlaytimePlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{playtime}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="generalAccountPlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{account}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="generalPlaceholdersSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        </layout>
+       </widget>
+       <widget class="QWidget" name="serverPage">
+        <attribute name="title">
+         <string>server</string>
+        </attribute>
+        <layout class="QFormLayout" name="serverLayout">
+        <item row="0" column="0">
+         <widget class="QLabel" name="serverDetailsLabel">
+          <property name="text">
+           <string>details</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLineEdit" name="serverDetailsEdit"/>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="serverStateLabel">
+          <property name="text">
+           <string>state</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLineEdit" name="serverStateEdit"/>
+        </item>
+        <item row="2" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="serverOptionsLayout">
+          <property name="spacing">
+           <number>12</number>
+          </property>
+          <item>
+           <widget class="QCheckBox" name="serverPlaytimeCheckbox">
+              <property name="text">
+               <string>show_playtime</string>
+              </property>
+             </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="serverAccountCheckbox">
+              <property name="text">
+               <string>show_account</string>
+              </property>
+             </widget>
+          </item>
+          <item>
+           <widget class="QCheckBox" name="serverAddressCheckbox">
+              <property name="text">
+               <string>show_address</string>
+              </property>
+             </widget>
+          </item>
+          <item>
+           <spacer name="serverOptionsSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        <item row="3" column="0" colspan="2">
+         <widget class="QFrame" name="serverSeparator">
+          <property name="frameShape">
+           <enum>QFrame::HLine</enum>
+          </property>
+          <property name="frameShadow">
+           <enum>QFrame::Sunken</enum>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="0" colspan="2">
+         <layout class="QHBoxLayout" name="serverPlaceholdersLayout">
+          <property name="spacing">
+           <number>4</number>
+          </property>
+          <item>
+           <widget class="QLabel" name="serverPlaceholdersLabel">
+            <property name="text">
+             <string>placeholders</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="serverInstancePlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{instance}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="serverVersionPlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{version}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="serverServerPlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{server}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="serverPlaytimePlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{playtime}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="serverAccountPlaceholder">
+            <property name="font">
+             <font>
+              <family>JetBrains Mono NL</family>
+             </font>
+            </property>
+            <property name="focusPolicy">
+             <enum>Qt::NoFocus</enum>
+            </property>
+            <property name="text">
+             <string notr="true">{account}</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="serverPlaceholdersSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>0</width>
+              <height>0</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+        </layout>
+       </widget>
+       </widget>
+      </item>
+      <item alignment="Qt::AlignLeft">
+       <widget class="QFrame" name="previewFrame">
+        <property name="minimumSize">
+         <size>
+          <width>280</width>
+          <height>0</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>360</width>
+          <height>16777215</height>
+         </size>
+        </property>
+        <property name="autoFillBackground">
+         <bool>true</bool>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::StyledPanel</enum>
+        </property>
+        <layout class="QHBoxLayout" name="previewLayout">
+         <property name="spacing">
+          <number>12</number>
+         </property>
+         <property name="margin">
+          <number>14</number>
+         </property>
+         <item alignment="Qt::AlignVCenter">
+          <widget class="QLabel" name="previewImage">
+           <property name="minimumSize">
+            <size>
+             <width>48</width>
+             <height>48</height>
+            </size>
+           </property>
+           <property name="maximumSize">
+            <size>
+             <width>48</width>
+             <height>48</height>
+            </size>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <layout class="QVBoxLayout" name="previewTextLayout">
+           <property name="spacing">
+            <number>0</number>
+           </property>
+           <item>
+            <widget class="QLabel" name="previewTitle">
+             <property name="text">
+              <string notr="true">Betacraft</string>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="previewDetails">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="previewState">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+            </widget>
+           </item>
+           <item>
+            <widget class="QLabel" name="previewElapsed">
+             <property name="sizePolicy">
+              <sizepolicy hsizetype="Ignored" vsizetype="Preferred">
+               <horstretch>0</horstretch>
+               <verstretch>0</verstretch>
+              </sizepolicy>
+             </property>
+             <property name="text">
+              <string>preview_elapsed</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </item>
+        </layout>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+</ui>

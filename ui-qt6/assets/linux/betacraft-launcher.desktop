@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Betacraft
+Comment=Launcher for legacy Minecraft
+Exec=Betacraft
+Icon=betacraft-launcher
+Categories=Game;
+Terminal=false
+StartupNotify=true

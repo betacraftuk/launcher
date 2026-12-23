@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>VersionSelectionWidget</class>
+ <widget class="QWidget" name="VersionSelectionWidget">
+  <layout class="QGridLayout" name="rootLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item row="0" column="0" colspan="2">
+    <widget class="QLineEdit" name="searchTextbox">
+     <property name="placeholderText">
+      <string>search_placeholder</string>
+     </property>
+    </widget>
+   </item>
+   <item row="1" column="0">
+    <layout class="QVBoxLayout" name="listLayout">
+     <property name="margin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QTreeView" name="versionTreeView">
+       <property name="contextMenuPolicy">
+        <enum>Qt::CustomContextMenu</enum>
+       </property>
+       <property name="editTriggers">
+        <set>QAbstractItemView::NoEditTriggers</set>
+       </property>
+       <property name="alternatingRowColors">
+        <bool>true</bool>
+       </property>
+       <property name="rootIsDecorated">
+        <bool>false</bool>
+       </property>
+       <property name="itemsExpandable">
+        <bool>false</bool>
+       </property>
+       <property name="sortingEnabled">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QLabel" name="loadErrorLabel">
+       <property name="visible">
+        <bool>false</bool>
+       </property>
+       <property name="text">
+        <string>list.load_failed</string>
+       </property>
+       <property name="alignment">
+        <set>Qt::AlignCenter</set>
+       </property>
+       <property name="wordWrap">
+        <bool>true</bool>
+       </property>
+       <property name="margin">
+        <number>24</number>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item row="1" column="1" alignment="Qt::AlignRight">
+    <widget class="QWidget" name="filtersBox" native="true">
+     <property name="sizePolicy">
+      <sizepolicy hsizetype="Preferred" vsizetype="Minimum">
+       <horstretch>0</horstretch>
+       <verstretch>0</verstretch>
+      </sizepolicy>
+     </property>
+     <layout class="QVBoxLayout" name="filtersLayout">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <property name="margin">
+       <number>0</number>
+      </property>
+      <item>
+       <widget class="QGroupBox" name="phasesBox">
+        <property name="title">
+         <string>filter.phase.title</string>
+        </property>
+        <layout class="QVBoxLayout" name="phasesLayout">
+         <item>
+          <widget class="QCheckBox" name="preClassicPhase">
+           <property name="text">
+            <string>filter.phase.pre_classic</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="classicPhase">
+           <property name="text">
+            <string>filter.phase.classic</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="indevPhase">
+           <property name="text">
+            <string>filter.phase.indev</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="infdevPhase">
+           <property name="text">
+            <string>filter.phase.infdev</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="alphaPhase">
+           <property name="text">
+            <string>filter.phase.alpha</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="betaPhase">
+           <property name="text">
+            <string>filter.phase.beta</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="stablePhase">
+           <property name="text">
+            <string>filter.phase.stable</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="oddballsPhase">
+           <property name="text">
+            <string>filter.phase.oddballs</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QGroupBox" name="typesBox">
+        <property name="title">
+         <string>filter.type.title</string>
+        </property>
+        <layout class="QVBoxLayout" name="typesLayout">
+         <item>
+          <widget class="QCheckBox" name="releases">
+           <property name="text">
+            <string>filter.type.release</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="snapshots">
+           <property name="text">
+            <string>filter.type.snapshot</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="aprilFools">
+           <property name="text">
+            <string>filter.type.april_fools</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+         <item>
+          <widget class="QCheckBox" name="specials">
+           <property name="text">
+            <string>filter.type.special</string>
+           </property>
+           <attribute name="buttonGroup">
+            <string notr="true">filterGroup</string>
+           </attribute>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QCheckBox" name="reReleases">
+        <property name="text">
+         <string>filter.rereleases</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <spacer name="filtersSpacer">
+        <property name="orientation">
+         <enum>Qt::Vertical</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>20</width>
+          <height>40</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <buttongroups>
+  <buttongroup name="filterGroup">
+   <property name="exclusive">
+    <bool>false</bool>
+   </property>
+  </buttongroup>
+ </buttongroups>
+</ui>

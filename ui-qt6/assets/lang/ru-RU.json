@@ -1,0 +1,662 @@
+{
+  "tabs": {
+    "instances": "Сборки",
+    "server_list": "Список серверов",
+    "settings": "Настройки",
+    "news": "Новости",
+    "about": "О нас"
+  },
+  "instance": {
+    "edit": {
+      "title": "Изменить сборку «%1»",
+      "tab": {
+        "appearance": {
+          "title": "Внешний вид",
+          "name": "Название сборки",
+          "display": {
+            "title": "Экран",
+            "window_size": "Размер окна:",
+            "options": {
+              "maximize": "Развернуть",
+              "fullscreen": "Полный экран"
+            }
+          },
+          "launcher_behavior": {
+            "title": "Поведение лаунчера"
+          },
+          "icon": {
+            "title": "Значок",
+            "browse": {
+              "prompt": {
+                "title": "Выбрать значок",
+                "format": "Изображения %1"
+              }
+            },
+            "actions": {
+              "change": "Изменить значок",
+              "reset": "Сбросить значок"
+            }
+          },
+          "options": {
+            "game_log": "Лог игры",
+            "keep_open": "Не закрывать лаунчер"
+          }
+        },
+        "game": {
+          "title": "Игра",
+          "list": {
+            "column": {
+              "name": "Название",
+              "version": "Версия"
+            },
+            "jar_mods": "Jar-моды",
+            "core_mods": "Core-моды",
+            "mods": "Моды",
+            "no_jar_mods": "Нет установленных jar-модов",
+            "no_core_mods": "Нет установленных core-модов",
+            "no_mods": "Нет установленных модов",
+            "latest": "Последняя (%1)",
+            "auto_update": "Рекомендуемая (автообновление)",
+            "loader_core": "Загрузчик",
+            "mappings": "Маппинги",
+            "not_installed": "Загрузится при следующем запуске"
+          },
+          "actions": {
+            "install_loader": "Установить загрузчик",
+            "change_loader": "Сменить загрузчик",
+            "change_version": "Сменить версию",
+            "remove": "Удалить",
+            "move_up": "Переместить вверх",
+            "move_down": "Переместить вниз",
+            "add_to_jar": "Добавить в jar",
+            "replace_jar": "Заменить jar",
+            "add_mod": "Добавить моды",
+            "mods_folder": "Папка модов",
+            "add_to_jar_dialog_title": "Выбрать файл для добавления в jar игры",
+            "replace_jar_dialog_title": "Выбрать файл для замены jar игры",
+            "add_mod_dialog_title": "Выбрать моды для добавления",
+            "add_component": "Добавить компонент",
+            "edit_component": "Изменить компонент",
+            "add_component_dialog_title": "Выбрать JSON-компоненты для добавления"
+          },
+          "version_dialog": {
+            "title": "Версия %1",
+            "label": "Версия:"
+          },
+          "component_invalid": {
+            "title": "Недопустимый компонент",
+            "text": "%1 не является допустимым JSON-компонентом."
+          },
+          "jar_mod_detected": {
+            "title": "Обнаружены jar-моды",
+            "text": "Следующие файлы, скорее всего, являются jar-модами, а не обычными модами:\n\n%1\n\nДобавить их в jar игры?"
+          },
+          "core_mod_detected": {
+            "title": "Обнаружены core-моды",
+            "text": "Следующие файлы являются core-модами Forge, а не обычными модами:\n\n%1\n\nДобавить их как core-моды?"
+          },
+          "loader_removed": {
+            "title": "Загрузчик удалён",
+            "text": "Загрузчик %1 недоступен для Minecraft %2 и был удалён из этой сборки."
+          }
+        },
+        "java": {
+          "title": "Java",
+          "install": {
+            "title": "Установка Java",
+            "info": {
+              "vendor": "<b>Поставщик:</b> %1",
+              "arch": "<b>Архитектура:</b> %1",
+              "path": "<b>Путь:</b> %1",
+              "version": "<b>Версия:</b> %1",
+              "to_be_downloaded": "<b>Будет загружена</b>"
+            },
+            "custom": {
+              "title": "Выбрать Java для сборки «%1»",
+              "actions": {
+                "refresh": "Обновить",
+                "manage": "Управление установками Java",
+                "confirm": "Подтвердить"
+              }
+            },
+            "actions": {
+              "set_custom": "Выбрать другую"
+            },
+            "options": {
+              "use_default": "Использовать Java по умолчанию для выбранной версии"
+            }
+          },
+          "memory": {
+            "title": "Память",
+            "min": "Минимум выделенной памяти:",
+            "max": "Максимум выделенной памяти:",
+            "notice": "<u>Минимум памяти не должен превышать максимум</u>",
+            "actions": {
+              "reset": "Сбросить по умолчанию"
+            }
+          },
+          "jvm": {
+            "title": "Аргументы JVM",
+            "options": {
+              "separator": "Разделять аргументы переносами строк вместо пробелов"
+            }
+          }
+        },
+        "discord": {
+          "title": "RPC",
+          "override": "Переопределить настройки лаунчера"
+        },
+        "logs": {
+          "title": "Логи",
+          "current": "Текущий",
+          "not_running": "Игра не запущена",
+          "options": {
+            "wrap": "Перенос строк",
+            "color": "Цвет",
+            "compact_time": "Компактное время"
+          },
+          "actions": {
+            "copy": "Скопировать"
+          }
+        },
+        "legacyfix": {
+          "title": "LegacyFix",
+          "disable": "Отключить LegacyFix"
+        },
+        "options": {
+          "title": "Прочее",
+          "account_override": {
+            "title": "Другой аккаунт вместо основного"
+          },
+          "custom_pvn": {
+            "title": "Свой PVN"
+          },
+          "join_server": {
+            "title": "Подключаться к серверу при запуске игры"
+          },
+          "advanced": {
+            "title": "Дополнительно",
+            "customize_json": "Настроить JSON",
+            "restore_json": "Восстановить JSON",
+            "edit_json": "Изменить JSON"
+          }
+        }
+      },
+      "actions": {
+        "cancel": "Отмена",
+        "save": "Сохранить"
+      },
+      "loader_dialog": {
+        "title": "Установить загрузчик модов для %1",
+        "loading": "Проверка доступных загрузчиков...",
+        "none_available": "Нет загрузчиков модов, доступных для Minecraft %1.",
+        "loader": "Загрузчик:",
+        "version": "Версия:",
+        "auto_update": "Автоматически обновлять до рекомендуемой версии",
+        "install": "Установить",
+        "recommended": "%1 (рекомендуемая)"
+      }
+    },
+    "version": {
+      "list": {
+        "column": {
+          "version": "Версия",
+          "type": "Тип",
+          "release_date": "Дата выхода"
+        },
+        "load_failed": "Не удалось загрузить список версий.\nПроверьте подключение к интернету."
+      },
+      "filter": {
+        "phase": {
+          "title": "Фаза",
+          "pre_classic": "Pre-Classic",
+          "classic": "Classic",
+          "indev": "Indev",
+          "infdev": "Infdev",
+          "alpha": "Alpha",
+          "beta": "Beta",
+          "stable": "Полный релиз",
+          "oddballs": "Необычные"
+        },
+        "type": {
+          "title": "Тип",
+          "release": "Релиз",
+          "snapshot": "Снапшот",
+          "special": "Особая версия",
+          "april_fools": "Первоапрельская"
+        },
+        "rereleases": "Перевыпуски"
+      },
+      "search_placeholder": "Поиск версий"
+    },
+    "create": {
+      "title": "Создать новую сборку",
+      "group": {
+        "label": "Группа:",
+        "no_group": "<без группы>",
+        "name_placeholder": "Название новой группы",
+        "actions": {
+          "add": "Добавить группу",
+          "cancel": "Отмена"
+        }
+      },
+      "name": "Название:",
+      "failed": "Не удалось создать сборку: %1",
+      "actions": {
+        "create": "Создать",
+        "create_and_edit": "Создать и изменить >"
+      }
+    },
+    "view": {
+      "crashed": "Сбой",
+      "actions": {
+        "add_group": {
+          "title": "Добавить новую группу",
+          "text": "Название группы:",
+          "add": "Добавить",
+          "cancel": "Отмена"
+        },
+        "rename_group": {
+          "title": "Переименовать группу «%1»",
+          "text": "Новое название группы:",
+          "confirm": "Подтвердить",
+          "cancel": "Отмена"
+        },
+        "remove_group": {
+          "title": "Удалить группу «%1»",
+          "text": "Как удалить группу?",
+          "options": {
+            "just_group": "Удалить только группу",
+            "group_instances": "Удалить группу и её сборки",
+            "group_instances_files": "Удалить группу, её сборки и их файлы на диске (необратимо)"
+          },
+          "confirm": "Подтвердить",
+          "cancel": "Отмена"
+        },
+        "rename_instance": {
+          "title": "Переименовать «%1»",
+          "text": "Новое название:",
+          "rename_dir": "Также переименовать папку сборки",
+          "dir_conflict": "Папка с таким названием уже существует.",
+          "confirm": "Подтвердить",
+          "cancel": "Отмена"
+        },
+        "remove_instance": {
+          "title": "Удалить «%1»",
+          "text": "Вы уверены, что хотите удалить эту сборку?",
+          "delete_files": "Также удалить все файлы этой сборки с диска (необратимо)",
+          "confirm": "Удалить",
+          "cancel": "Отмена"
+        }
+      },
+      "tooltip": {
+        "add": "Создать новую сборку",
+        "add_group": "Добавить новую группу",
+        "open_folder": "Открыть папку сборки",
+        "edit": "Изменить",
+        "remove": "Удалить",
+        "import": "Импортировать сборку"
+      },
+      "join_banner": "Выберите сборку с версией «%1», чтобы подключиться к серверу «%2».",
+      "menu": {
+        "play": "Играть",
+        "play_menu": {
+          "join_server": "Подключиться к серверу",
+          "demo": "Играть в деморежиме"
+        },
+        "open_folder": "Открыть папку сборки",
+        "edit": "Изменить",
+        "clone": "Клонировать",
+        "export": "Экспортировать",
+        "rename": "Переименовать",
+        "remove": "Удалить",
+        "new_group": "Добавить новую группу",
+        "import": "Импортировать сборку"
+      },
+      "import": {
+        "title": "Импортировать сборку",
+        "filter": "Экспортированные сборки (*.zip)",
+        "progress": "Импорт сборки...",
+        "unsupported_format": "Этот файл не является сборкой, экспортированной из MultiMC или Prism Launcher.",
+        "unknown_version": "Версия Minecraft «%1» недоступна в Betacraft.",
+        "failed": "Не удалось импортировать сборку.",
+        "loader_version": "Версия загрузчика %1 не найдена, поэтому будет использована рекомендуемая.",
+        "unsupported_components": "Эти компоненты не поддерживаются и были пропущены:\n%1"
+      }
+    }
+  },
+  "settings": {
+    "discord": {
+      "title": "Discord RPC",
+      "enabled": "Включено",
+      "general": "Общие",
+      "server": "Сервер",
+      "details": "Описание:",
+      "state": "Статус:",
+      "placeholders": "Переменные:",
+      "show_playtime": "Время в игре",
+      "show_account": "Активный аккаунт",
+      "show_address": "Адрес сервера",
+      "preview_elapsed": "Прошло %1",
+      "hidden_server": "сервере",
+      "default_details": "{instance}",
+      "default_state": "Minecraft {version}",
+      "default_server_state": "Играет на {server}"
+    },
+    "launcher": {
+      "title": "Лаунчер",
+      "language": "Язык",
+      "theme": "Тема",
+      "auto_update": "Автоматически проверять обновления",
+      "crash_reports": "Отправлять отчёты о сбоях",
+      "crash_reports_tooltip": "Отправляет анонимные отчёты при сбоях лаунчера."
+    },
+    "java": {
+      "title": "Java",
+      "installations": {
+        "download": "Скачать Java:",
+        "column": {
+          "major": "Версия",
+          "version": "Полная версия",
+          "arch": "Архитектура",
+          "vendor": "Поставщик",
+          "path": "Расположение на диске"
+        },
+        "add_title": "Импортировать установку Java",
+        "actions": {
+          "copy_path": "Скопировать путь к исполняемому файлу Java",
+          "copy_all_info": "Скопировать все сведения об установке",
+          "add": "Добавить",
+          "remove": "Удалить",
+          "download": "Скачать",
+          "cancel": "Отмена",
+          "refresh": "Обновить"
+        },
+        "status": {
+          "downloading": "Загрузка...",
+          "extracting": "Распаковка..."
+        }
+      }
+    },
+    "accounts": {
+      "title": "Аккаунты",
+      "tooltip": {
+        "add": "Добавить аккаунт",
+        "refresh": "Обновить токен аккаунта",
+        "remove": "Удалить аккаунт",
+        "manage_skins": "Управление скинами и плащами"
+      },
+      "list": {
+        "column": {
+          "mc_username": "Имя пользователя",
+          "xbox_tag": "Тег Xbox",
+          "uuid": "UUID"
+        },
+        "actions": {
+          "copy_mc_username": "Скопировать имя пользователя Minecraft",
+          "copy_xbox_tag": "Скопировать тег Xbox",
+          "copy_mc_uuid": "Скопировать UUID Minecraft",
+          "copy_all_info": "Скопировать все сведения"
+        }
+      },
+      "empty": {
+        "title": "Нет аккаунтов",
+        "description": "Войдите в аккаунт Microsoft, на котором куплен Minecraft.",
+        "add": "Добавить аккаунт"
+      },
+      "prompt": {
+        "fail": {
+          "refresh": "Не удалось авторизовать аккаунт «%1»: скорее всего, сессия истекла. Войдите снова.",
+          "unavailable": "Не удалось авторизовать аккаунт «%1», так как система авторизации Microsoft временно недоступна. Возможно, вы не сможете подключаться к серверам.",
+          "offline": "Не удалось авторизовать аккаунт «%1», так как нет подключения к интернету.",
+          "generic": "Не удалось авторизоваться%1",
+          "unknown": "Не удалось авторизоваться по неизвестной причине: %1. Возможную причину можно найти в betacraft.log. Если не знаете, что делать, отправьте содержимое лога разработчикам лаунчера."
+        },
+        "refresh": {
+          "title": "Аккаунт Microsoft",
+          "heading": "Обновление аккаунта %1",
+          "heading_count": "Обновление аккаунта %1 (%2 из %3)"
+        },
+        "microsoft": {
+          "title": "Привязать аккаунт Microsoft",
+          "instruction1": "Чтобы продолжить, откройте ссылку:",
+          "instruction2": "и введите этот код:",
+          "time_remaining": "Осталось времени: %1",
+          "status": {
+            "requesting_code": "Запрос кода для входа...",
+            "waiting_for_user": "Ожидание входа пользователя...",
+            "authenticating_microsoft": "Авторизация в Microsoft...",
+            "authenticating_xbox_live": "Авторизация в Xbox Live...",
+            "authenticating_minecraft": "Авторизация в Minecraft...",
+            "fetching_xbox_profile": "Получение профиля Xbox...",
+            "fetching_minecraft_profile": "Получение профиля Minecraft...",
+            "complete": "Вход выполнен.",
+            "expired": "Срок действия кода для входа истёк.",
+            "canceling": "Отмена входа..."
+          },
+          "actions": {
+            "copy": "Скопировать код"
+          }
+        }
+      }
+    }
+  },
+  "about": {
+    "tabs": {
+      "about": "О нас",
+      "credits": "Участники",
+      "license": "Лицензия"
+    },
+    "links": {
+      "website": "Сайт",
+      "github": "GitHub",
+      "discord": "Discord",
+      "patreon": "Patreon"
+    }
+  },
+  "server_list": {
+    "tooltip": {
+      "refresh": "Обновить список серверов",
+      "add_server": "Добавить локальный сервер"
+    },
+    "filter": {
+      "search_placeholder": "Поиск серверов",
+      "version_all": "Все версии",
+      "category": {
+        "all": "Все фазы",
+        "classic": "Classic",
+        "indev": "Indev",
+        "infdev": "Infdev",
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "release": "Release"
+      }
+    },
+    "status": {
+      "loading": "Загрузка списка серверов..."
+    },
+    "favorites": "Избранное",
+    "entry": {
+      "join": "Подключиться",
+      "link_instance": "Привязать к сборке",
+      "unlink_instance": "Отвязать сборку «%1»",
+      "favorite": "Добавить в избранное",
+      "unfavorite": "Убрать из избранного",
+      "copy_address": "Скопировать адрес сервера",
+      "copy_info": "Скопировать сведения о сервере",
+      "edit": "Изменить",
+      "remove": "Удалить",
+      "online_mode": "С лицензией",
+      "offline_mode": "Без лицензии",
+      "no_player_data": "<нет данных об игроках>",
+      "modded_version": "%1 (с модами)",
+      "join_modded_unsupported": "Эта версия лаунчера Betacraft не поддерживает подключение к серверам с модами. Обновите лаунчер.",
+      "star_add": "Добавить в избранное",
+      "star_remove": "Убрать из избранного",
+      "open_link": {
+        "title": "Открыть ссылку",
+        "text": "Открыть эту ссылку в браузере?\n\n%1"
+      }
+    },
+    "add_local": {
+      "add_title": "Добавить локальный сервер",
+      "edit_title": "Изменить локальный сервер",
+      "name": "Название: <span style='color: red;'>*</span>",
+      "name_placeholder": "Мой сервер",
+      "address": "Адрес: <span style='color: red;'>*</span>",
+      "address_placeholder": "play.example.com",
+      "description": "Описание:",
+      "description_placeholder": "Необязательное описание",
+      "icon": "Значок:",
+      "icon_select_title": "Выбрать значок",
+      "version": "Версия: <span style='color: red;'>*</span>",
+      "error_title": "Ошибка",
+      "image_error": "Не удалось загрузить выбранное изображение.",
+      "validation_title": "Проверка",
+      "address_required": "Укажите адрес сервера.",
+      "version_required": "Выберите версию.",
+      "actions": {
+        "add": "Добавить сервер",
+        "save": "Сохранить",
+        "cancel": "Отмена",
+        "choose_icon": "Выбрать PNG"
+      }
+    }
+  },
+  "launching": {
+    "fail": "Не удалось запустить!\n Подсказка: %1",
+    "java_download_fail": "Не удалось скачать Java %1 (%2) по умолчанию для версии Minecraft %3"
+  },
+  "onboarding": {
+    "language": {
+      "title": "Язык",
+      "description": "Выберите язык. Переводы могут быть не на 100% точными.",
+      "column": {
+        "name": "Язык",
+        "code": "Код"
+      }
+    },
+    "preferences": {
+      "title": "Предпочтения",
+      "description": "Их можно изменить позже в настройках.",
+      "auto_update": {
+        "label": "Автоматически проверять обновления",
+        "description": "Перед установкой лаунчер спросит разрешения."
+      },
+      "crash_reports": {
+        "label": "Отправлять отчёты о сбоях",
+        "description": "Отправляет анонимные отчёты при сбоях лаунчера."
+      }
+    },
+    "migration": {
+      "title": "Перенос данных",
+      "description": "Перенесите сборки и аккаунты из лаунчеров, которыми вы пользовались раньше.",
+      "add_installation_picker_title": "Выбрать установку %1",
+      "column": {
+        "version": "Версия",
+        "uuid": "UUID",
+        "location": "Путь",
+        "status": "Статус"
+      },
+      "status": {
+        "found": "Найдено",
+        "missing": "Не найдено"
+      },
+      "empty": {
+        "missing": {
+          "title": "Установка не найдена",
+          "description": "Если она находится в другом месте, её можно добавить вручную."
+        },
+        "nothing": {
+          "title": "Нечего переносить",
+          "description": "В этой установке нет ни сборок, ни аккаунтов."
+        }
+      },
+      "issues": {
+        "title": "Некоторые сборки требуют внимания",
+        "failed": "Эти сборки не удалось перенести, они остались без изменений:\n%1",
+        "incomplete": "Эти сборки перенесены, но без некоторых компонентов или файлов:\n%1"
+      },
+      "actions": {
+        "add_installation": "Добавить установку",
+        "remove_installation": "Удалить установку"
+      },
+      "options": {
+        "instances": "Сборки",
+        "microsoft_accounts": "Аккаунты",
+        "move": "Удалить оригиналы после переноса (необратимо)"
+      }
+    },
+    "accounts": {
+      "title": "Аккаунты",
+      "description": "Аккаунт можно добавить сейчас или позже в настройках."
+    },
+    "progress": {
+      "title": "Подготовка к переносу..."
+    },
+    "actions": {
+      "back": "Назад",
+      "next": "Далее",
+      "finish": "Завершить"
+    }
+  },
+  "bottom_bar": {
+    "actions": {
+      "play": "Играть",
+      "kill": "Остановить"
+    },
+    "status": {
+      "running": "Запущено...",
+      "played_for": "Сыграно: %1",
+      "group_instances": "Сборки: %1",
+      "launch_stages": {
+        "preparing": "Подготовка...",
+        "launching": "Запуск...",
+        "downloading": "Загрузка...",
+        "failed": "Ошибка!"
+      }
+    },
+    "kill_dialog": {
+      "title": "Принудительно остановить игру?",
+      "text": "Вы уверены, что хотите принудительно остановить «%1»? Несохранённый прогресс будет потерян."
+    }
+  },
+  "status": {
+    "loading": "Загрузка...",
+    "download_progress": "Загрузка: %1 / %2",
+    "java_downloading": "Загрузка Java...",
+    "java_download_progress": "Загрузка Java: %1 / %2",
+    "changelog_failed": "Не удалось загрузить список изменений."
+  },
+  "offline": {
+    "title": "Нет подключения к интернету",
+    "text": "Некоторые функции будут недоступны, пока соединение не восстановится."
+  },
+  "support": {
+    "title": "Нравится Betacraft?",
+    "text": "Betacraft бесплатен.\nВы можете поддержать его разработку на Patreon!",
+    "actions": {
+      "open": "Patreon",
+      "never": "Больше не показывать"
+    }
+  },
+  "updater": {
+    "available": {
+      "title": "Доступно обновление",
+      "text": "Доступна версия %1 (текущая: %2).\n\nСкачать и перезапустить для обновления?",
+      "move_required": "Доступна версия %1 (текущая: %2).\n\nЧтобы обновляться автоматически, переместите Betacraft из папки «Загрузки».",
+      "not_writable": "Доступна версия %1 (текущая: %2).\n\nBetacraft не может обновиться в этой папке."
+    },
+    "downloading": {
+      "title": "Обновление Betacraft",
+      "text": "Загрузка обновления...",
+      "cancel": "Отмена"
+    },
+    "failed": {
+      "title": "Не удалось обновить",
+      "download": "Не удалось скачать обновление.",
+      "install": "Не удалось установить обновление.",
+      "relaunch": "Обновление установлено, но перезапуск не удался. Откройте Betacraft вручную."
+    }
+  }
+}

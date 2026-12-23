@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>JavaTabWidget</class>
+ <widget class="QWidget" name="JavaTabWidget">
+  <layout class="QVBoxLayout" name="rootLayout">
+   <property name="spacing">
+    <number>12</number>
+   </property>
+   <property name="margin">
+    <number>0</number>
+   </property>
+   <item>
+    <widget class="QGroupBox" name="installGroup">
+     <property name="title">
+      <string>install.title</string>
+     </property>
+     <layout class="QVBoxLayout" name="installLayout">
+      <item>
+       <layout class="QHBoxLayout" name="customLayout">
+        <property name="spacing">
+         <number>0</number>
+        </property>
+        <property name="margin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QPushButton" name="setCustomJavaButton">
+          <property name="text">
+           <string>install.actions.set_custom</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="customSpacer">
+          <property name="orientation">
+           <enum>Qt::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+        <item>
+         <widget class="QCheckBox" name="useDefaultJavaCheckbox">
+          <property name="text">
+           <string>install.options.use_default</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="installToBeDownloadedLabel">
+        <property name="visible">
+         <bool>false</bool>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">QLabel {color: lime;}</string>
+        </property>
+        <property name="text">
+         <string>install.info.to_be_downloaded</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="installVendorLabel">
+        <property name="text">
+         <string>install.info.vendor</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="installVersionLabel">
+        <property name="text">
+         <string>install.info.version</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="installArchLabel">
+        <property name="text">
+         <string>install.info.arch</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="installPathLabel">
+        <property name="text">
+         <string>install.info.path</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="memoryGroup">
+     <property name="title">
+      <string>memory.title</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <layout class="QGridLayout" name="memoryLayout">
+      <item row="0" column="0" alignment="Qt::AlignLeft">
+       <widget class="QLabel" name="memoryMinLabel">
+        <property name="text">
+         <string>memory.min</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1" alignment="Qt::AlignRight">
+       <widget class="QSpinBox" name="memoryMinBox">
+        <property name="suffix">
+         <string notr="true"> MiB</string>
+        </property>
+        <property name="minimum">
+         <number>128</number>
+        </property>
+        <property name="maximum">
+         <number>10485760</number>
+        </property>
+        <property name="singleStep">
+         <number>512</number>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="0" alignment="Qt::AlignLeft">
+       <widget class="QLabel" name="memoryMaxLabel">
+        <property name="text">
+         <string>memory.max</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1" alignment="Qt::AlignRight">
+       <widget class="QSpinBox" name="memoryMaxBox">
+        <property name="suffix">
+         <string notr="true"> MiB</string>
+        </property>
+        <property name="minimum">
+         <number>128</number>
+        </property>
+        <property name="maximum">
+         <number>10485760</number>
+        </property>
+        <property name="singleStep">
+         <number>512</number>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0" alignment="Qt::AlignLeft">
+       <layout class="QHBoxLayout" name="adviceLayout">
+        <property name="spacing">
+         <number>4</number>
+        </property>
+        <property name="margin">
+         <number>0</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="memoryAdviceIcon"/>
+        </item>
+        <item>
+         <widget class="QLabel" name="memoryAdviceLabel">
+          <property name="text">
+           <string>memory.notice</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item row="2" column="1" alignment="Qt::AlignRight">
+       <widget class="QPushButton" name="memoryResetToDefaultButton">
+        <property name="text">
+         <string>memory.actions.reset</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="javaArgumentsGroup">
+     <property name="title">
+      <string>jvm.title</string>
+     </property>
+     <property name="checkable">
+      <bool>true</bool>
+     </property>
+     <layout class="QVBoxLayout" name="javaArgumentsLayout">
+      <item>
+       <widget class="QCheckBox" name="separateWithNewlinesCheckbox">
+        <property name="text">
+         <string>jvm.options.separator</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QTextEdit" name="javaArgumentsTextEdit">
+        <property name="acceptRichText">
+         <bool>false</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+</ui>

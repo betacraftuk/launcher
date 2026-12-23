@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>SettingsWidget</class>
+ <widget class="QWidget" name="SettingsWidget">
+  <layout class="QGridLayout" name="rootLayout" columnminimumwidth="140,0" columnstretch="1,4">
+   <property name="spacing">
+    <number>4</number>
+   </property>
+   <property name="margin">
+    <number>4</number>
+   </property>
+   <item row="0" column="0">
+    <widget class="QListWidget" name="sidebar"/>
+   </item>
+   <item row="0" column="1">
+    <widget class="QStackedWidget" name="content"/>
+   </item>
+  </layout>
+ </widget>
+</ui>

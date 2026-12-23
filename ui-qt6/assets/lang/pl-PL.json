@@ -1,0 +1,662 @@
+{
+  "tabs": {
+    "instances": "Instancje",
+    "server_list": "Lista serwerów",
+    "settings": "Ustawienia",
+    "news": "Newsy",
+    "about": "O nas"
+  },
+  "instance": {
+    "edit": {
+      "title": "Edytuj instancję '%1'",
+      "tab": {
+        "appearance": {
+          "title": "Wygląd",
+          "name": "Nazwa instancji",
+          "display": {
+            "title": "Ekran",
+            "window_size": "Rozmiar okna:",
+            "options": {
+              "maximize": "Zmaksymalizuj",
+              "fullscreen": "Pełny ekran"
+            }
+          },
+          "launcher_behavior": {
+            "title": "Zachowanie launchera"
+          },
+          "icon": {
+            "title": "Ikona",
+            "browse": {
+              "prompt": {
+                "title": "Wybierz ikonę",
+                "format": "Pliki graficzne %1"
+              }
+            },
+            "actions": {
+              "change": "Zmień ikonę",
+              "reset": "Resetuj ikonę"
+            }
+          },
+          "options": {
+            "game_log": "Log gry",
+            "keep_open": "Pozostaw launcher włączonym"
+          }
+        },
+        "game": {
+          "title": "Gra",
+          "list": {
+            "column": {
+              "name": "Nazwa",
+              "version": "Wersja"
+            },
+            "jar_mods": "Jar mody",
+            "core_mods": "Core mody",
+            "mods": "Mody",
+            "no_jar_mods": "Brak zainstalowanych jar modów",
+            "no_core_mods": "Brak zainstalowanych core modów",
+            "no_mods": "Brak zainstalowanych modów",
+            "latest": "Najnowsza (%1)",
+            "auto_update": "Zalecana (auto-aktualizacje)",
+            "loader_core": "Loader",
+            "mappings": "Mappingi",
+            "not_installed": "Pobrane przy następnym starcie"
+          },
+          "actions": {
+            "install_loader": "Zainstaluj loader",
+            "change_loader": "Zmień loader",
+            "change_version": "Zmień wersję",
+            "remove": "Usuń",
+            "move_up": "Przesuń w górę",
+            "move_down": "Przesuń w dół",
+            "add_to_jar": "Dodaj do jar",
+            "replace_jar": "Zamień jar",
+            "add_mod": "Dodaj mody",
+            "mods_folder": "Folder modów",
+            "add_to_jar_dialog_title": "Wybierz plik do dodania do pliku jar gry",
+            "replace_jar_dialog_title": "Wybierz plik do zamiany pliku jar gry",
+            "add_mod_dialog_title": "Wybierz mody do dodania",
+            "add_component": "Dodaj komponent",
+            "edit_component": "Edytuj komponent",
+            "add_component_dialog_title": "Wybierz komponenty JSON do dodania"
+          },
+          "version_dialog": {
+            "title": "Wersja %1",
+            "label": "Wersja:"
+          },
+          "component_invalid": {
+            "title": "Nieprawidłowy komponent",
+            "text": "%1 nie jest prawidłowym komponentem JSON."
+          },
+          "jar_mod_detected": {
+            "title": "Wykryto jar mody",
+            "text": "Poniższe pliki prawdopodobnie są jar modami, a nie zwykłymi modami:\n\n%1\n\nCzy dodać je do pliku jar gry?"
+          },
+          "core_mod_detected": {
+            "title": "Wykryto core mody",
+            "text": "Poniższe pliki są core modami Forge, a nie zwykłymi modami:\n\n%1\n\nCzy dodać je jako core mody?"
+          },
+          "loader_removed": {
+            "title": "Loader usunięty",
+            "text": "%1 nie jest dostępny dla Minecraft %2 i został usunięty z tej instancji."
+          }
+        },
+        "java": {
+          "title": "Java",
+          "install": {
+            "title": "Instalacja Javy",
+            "info": {
+              "vendor": "<b>Dostawca:</b> %1",
+              "arch": "<b>Architektura:</b> %1",
+              "path": "<b>Ścieżka:</b> %1",
+              "version": "<b>Wersja:</b> %1",
+              "to_be_downloaded": "<b>Do pobrania</b>"
+            },
+            "custom": {
+              "title": "Wybierz Javę dla instancji '%1'",
+              "actions": {
+                "refresh": "Odśwież",
+                "manage": "Zarządzaj instalacjami Javy",
+                "confirm": "Potwierdź"
+              }
+            },
+            "actions": {
+              "set_custom": "Ustaw własną"
+            },
+            "options": {
+              "use_default": "Używaj domyślnej instalacji Javy dla wybranej wersji"
+            }
+          },
+          "memory": {
+            "title": "Pamięć",
+            "min": "Minimalna przydzielona pamięć:",
+            "max": "Maksymalna przydzielona pamięć:",
+            "notice": "<u>Minimalna pamięć musi być niższa lub równa maksymalnej</u>",
+            "actions": {
+              "reset": "Przywróć domyślną"
+            }
+          },
+          "jvm": {
+            "title": "Argumenty JVM",
+            "options": {
+              "separator": "Rozdzielaj argumenty nowymi liniami zamiast spacjami"
+            }
+          }
+        },
+        "discord": {
+          "title": "RPC",
+          "override": "Nadpisz ustawienia launchera"
+        },
+        "logs": {
+          "title": "Logi",
+          "current": "Aktualny",
+          "not_running": "Gra nie jest uruchomiona",
+          "options": {
+            "wrap": "Zawijanie tekstu",
+            "color": "Kolor",
+            "compact_time": "Kompaktowy czas"
+          },
+          "actions": {
+            "copy": "Skopiuj"
+          }
+        },
+        "legacyfix": {
+          "title": "LegacyFix",
+          "disable": "Wyłącz LegacyFix"
+        },
+        "options": {
+          "title": "Inne",
+          "account_override": {
+            "title": "Inne konto niż domyślne"
+          },
+          "custom_pvn": {
+            "title": "Niestandardowy PVN"
+          },
+          "join_server": {
+            "title": "Dołącz do serwera przy starcie gry"
+          },
+          "advanced": {
+            "title": "Zaawansowane",
+            "customize_json": "Dostosuj JSON",
+            "restore_json": "Przywróć JSON",
+            "edit_json": "Edytuj JSON"
+          }
+        }
+      },
+      "actions": {
+        "cancel": "Anuluj",
+        "save": "Zapisz"
+      },
+      "loader_dialog": {
+        "title": "Zainstaluj loader modów dla %1",
+        "loading": "Sprawdzanie dostępnych loaderów...",
+        "none_available": "Brak loaderów modów dostępnych dla Minecraft %1.",
+        "loader": "Loader:",
+        "version": "Wersja:",
+        "auto_update": "Automatycznie aktualizuj do zalecanej wersji",
+        "install": "Zainstaluj",
+        "recommended": "%1 (zalecana)"
+      }
+    },
+    "version": {
+      "list": {
+        "column": {
+          "version": "Wersja",
+          "type": "Typ",
+          "release_date": "Wydano"
+        },
+        "load_failed": "Nie udało się wczytać listy wersji.\nSprawdź połączenie z internetem."
+      },
+      "filter": {
+        "phase": {
+          "title": "Faza",
+          "pre_classic": "Pre-Classic",
+          "classic": "Classic",
+          "indev": "Indev",
+          "infdev": "Infdev",
+          "alpha": "Alpha",
+          "beta": "Beta",
+          "stable": "Pełne wydanie",
+          "oddballs": "Dziwaczne"
+        },
+        "type": {
+          "title": "Typ",
+          "release": "Wydanie",
+          "snapshot": "Snapshot",
+          "special": "Wydanie specjalne",
+          "april_fools": "Prima aprilis"
+        },
+        "rereleases": "Ponowne wydania"
+      },
+      "search_placeholder": "Szukaj wersji"
+    },
+    "create": {
+      "title": "Utwórz nową instancję",
+      "group": {
+        "label": "Grupa:",
+        "no_group": "<brak grupy>",
+        "name_placeholder": "Nazwa nowej grupy",
+        "actions": {
+          "add": "Dodaj grupę",
+          "cancel": "Anuluj"
+        }
+      },
+      "name": "Nazwa:",
+      "failed": "Nie udało się utworzyć instancji: %1",
+      "actions": {
+        "create": "Utwórz",
+        "create_and_edit": "Utwórz i edytuj >"
+      }
+    },
+    "view": {
+      "crashed": "Awaria",
+      "actions": {
+        "add_group": {
+          "title": "Dodaj nową grupę",
+          "text": "Nazwa grupy:",
+          "add": "Dodaj",
+          "cancel": "Anuluj"
+        },
+        "rename_group": {
+          "title": "Zmień nazwę grupy '%1'",
+          "text": "Nowa nazwa grupy:",
+          "confirm": "Potwierdź",
+          "cancel": "Anuluj"
+        },
+        "remove_group": {
+          "title": "Usuń grupę '%1'",
+          "text": "Jak usunąć grupę?",
+          "options": {
+            "just_group": "Usuń tylko grupę",
+            "group_instances": "Usuń grupę i jej instancje",
+            "group_instances_files": "Usuń grupę, jej instancje i nieodwracalnie skasuj pliki na dysku"
+          },
+          "confirm": "Potwierdź",
+          "cancel": "Anuluj"
+        },
+        "rename_instance": {
+          "title": "Zmień nazwę '%1'",
+          "text": "Nowa nazwa:",
+          "rename_dir": "Zmień też nazwę katalogu instancji",
+          "dir_conflict": "Katalog o tej nazwie już istnieje.",
+          "confirm": "Potwierdź",
+          "cancel": "Anuluj"
+        },
+        "remove_instance": {
+          "title": "Usuń '%1'",
+          "text": "Czy na pewno chcesz usunąć tę instancję?",
+          "delete_files": "Usuń też wszystkie pliki tej instancji z dysku (nieodwracalnie)",
+          "confirm": "Usuń",
+          "cancel": "Anuluj"
+        }
+      },
+      "tooltip": {
+        "add": "Utwórz nową instancję",
+        "add_group": "Dodaj nową grupę",
+        "open_folder": "Otwórz folder instancji",
+        "edit": "Edytuj",
+        "remove": "Usuń",
+        "import": "Importuj instancję"
+      },
+      "join_banner": "Wybierz instancję z wersją \"%1\", aby dołączyć do serwera \"%2\".",
+      "menu": {
+        "play": "Graj",
+        "play_menu": {
+          "join_server": "Dołącz do serwera",
+          "demo": "Graj w trybie demo"
+        },
+        "open_folder": "Otwórz folder instancji",
+        "edit": "Edytuj",
+        "clone": "Sklonuj",
+        "export": "Eksportuj",
+        "rename": "Zmień nazwę",
+        "remove": "Usuń",
+        "new_group": "Dodaj nową grupę",
+        "import": "Importuj instancję"
+      },
+      "import": {
+        "title": "Importuj instancję",
+        "filter": "Eksporty instancji (*.zip)",
+        "progress": "Importowanie instancji...",
+        "unsupported_format": "Ten plik nie jest eksportem instancji z MultiMC ani Prism Launchera.",
+        "unknown_version": "Wersja Minecrafta \"%1\" nie jest dostępna w Betacraft.",
+        "failed": "Nie udało się zaimportować instancji.",
+        "loader_version": "Nie znaleziono wersji loadera %1, więc zostanie użyta zalecana wersja.",
+        "unsupported_components": "Te komponenty nie są obsługiwane i zostały pominięte:\n%1"
+      }
+    }
+  },
+  "settings": {
+    "discord": {
+      "title": "Discord RPC",
+      "enabled": "Włączone",
+      "general": "Ogólne",
+      "server": "Serwer",
+      "details": "Szczegóły:",
+      "state": "Status:",
+      "placeholders": "Zmienne:",
+      "show_playtime": "Czas gry",
+      "show_account": "Aktywne konto",
+      "show_address": "Adres serwera",
+      "preview_elapsed": "Upłynęło %1",
+      "hidden_server": "serwerze",
+      "default_details": "{instance}",
+      "default_state": "Minecraft {version}",
+      "default_server_state": "Gra na {server}"
+    },
+    "launcher": {
+      "title": "Launcher",
+      "language": "Język",
+      "theme": "Motyw",
+      "auto_update": "Automatycznie sprawdzaj aktualizacje",
+      "crash_reports": "Wysyłaj raporty o awariach",
+      "crash_reports_tooltip": "Wysyła anonimowe raporty, gdy launcher ulegnie awarii."
+    },
+    "java": {
+      "title": "Java",
+      "installations": {
+        "download": "Pobierz Javę:",
+        "column": {
+          "major": "Wersja",
+          "version": "Pełna wersja",
+          "arch": "Architektura",
+          "vendor": "Dostawca",
+          "path": "Lokalizacja na dysku"
+        },
+        "add_title": "Importuj instalację Javy",
+        "actions": {
+          "copy_path": "Skopiuj ścieżkę do pliku wykonywalnego Javy",
+          "copy_all_info": "Skopiuj wszystkie informacje o instalacji",
+          "add": "Dodaj",
+          "remove": "Usuń",
+          "download": "Pobierz",
+          "cancel": "Anuluj",
+          "refresh": "Odśwież"
+        },
+        "status": {
+          "downloading": "Pobieranie...",
+          "extracting": "Wypakowywanie..."
+        }
+      }
+    },
+    "accounts": {
+      "title": "Konta",
+      "tooltip": {
+        "add": "Dodaj konto",
+        "refresh": "Odśwież token konta",
+        "remove": "Usuń konto",
+        "manage_skins": "Zarządzaj skórką i peleryną"
+      },
+      "list": {
+        "column": {
+          "mc_username": "Nazwa użytkownika",
+          "xbox_tag": "Tag Xbox",
+          "uuid": "UUID"
+        },
+        "actions": {
+          "copy_mc_username": "Skopiuj nazwę użytkownika Minecraft",
+          "copy_xbox_tag": "Skopiuj tag Xbox",
+          "copy_mc_uuid": "Skopiuj UUID Minecraft",
+          "copy_all_info": "Skopiuj wszystkie informacje"
+        }
+      },
+      "empty": {
+        "title": "Brak kont",
+        "description": "Zaloguj się kontem Microsoft, które ma Minecrafta.",
+        "add": "Dodaj konto"
+      },
+      "prompt": {
+        "fail": {
+          "refresh": "Nie udało się uwierzytelnić konta '%1', sesja prawdopodobnie wygasła. Zaloguj się ponownie.",
+          "unavailable": "Nie udało się uwierzytelnić konta '%1', ponieważ system uwierzytelniania Microsoft jest tymczasowo niedostępny. Możesz nie być w stanie dołączać do serwerów.",
+          "offline": "Nie udało się uwierzytelnić konta '%1', ponieważ jesteś offline.",
+          "generic": "Nie udało się uwierzytelnić%1",
+          "unknown": "Nie udało się uwierzytelnić z nieznanego powodu: %1. Sprawdź betacraft.log, aby znaleźć możliwą przyczynę. Jeśli nie wiesz co zrobić, zgłoś zawartość pliku logu deweloperom launchera."
+        },
+        "refresh": {
+          "title": "Konto Microsoft",
+          "heading": "Odświeżanie konta %1",
+          "heading_count": "Odświeżanie konta %1 (%2 z %3)"
+        },
+        "microsoft": {
+          "title": "Połącz konto Microsoft",
+          "instruction1": "Aby kontynuować, otwórz link:",
+          "instruction2": "i podaj poniższy kod:",
+          "time_remaining": "Pozostały czas: %1",
+          "status": {
+            "requesting_code": "Pobieranie kodu logowania...",
+            "waiting_for_user": "Oczekiwanie na zalogowanie użytkownika...",
+            "authenticating_microsoft": "Uwierzytelnianie z Microsoft...",
+            "authenticating_xbox_live": "Uwierzytelnianie z Xbox Live...",
+            "authenticating_minecraft": "Uwierzytelnianie z Minecraft...",
+            "fetching_xbox_profile": "Pobieranie profilu Xbox...",
+            "fetching_minecraft_profile": "Pobieranie profilu Minecraft...",
+            "complete": "Logowanie zakończone.",
+            "expired": "Kod logowania wygasł.",
+            "canceling": "Anulowanie logowania..."
+          },
+          "actions": {
+            "copy": "Skopiuj kod"
+          }
+        }
+      }
+    }
+  },
+  "about": {
+    "tabs": {
+      "about": "O nas",
+      "credits": "Zaangażowani",
+      "license": "Licencja"
+    },
+    "links": {
+      "website": "Strona",
+      "github": "GitHub",
+      "discord": "Discord",
+      "patreon": "Patreon"
+    }
+  },
+  "server_list": {
+    "tooltip": {
+      "refresh": "Odśwież listę serwerów",
+      "add_server": "Dodaj lokalny serwer"
+    },
+    "filter": {
+      "search_placeholder": "Szukaj serwerów",
+      "version_all": "Wszystkie wersje",
+      "category": {
+        "all": "Wszystkie fazy",
+        "classic": "Classic",
+        "indev": "Indev",
+        "infdev": "Infdev",
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "release": "Release"
+      }
+    },
+    "status": {
+      "loading": "Wczytywanie listy serwerów..."
+    },
+    "favorites": "Ulubione",
+    "entry": {
+      "join": "Dołącz",
+      "link_instance": "Powiąż z instancją",
+      "unlink_instance": "Odłącz instancję \"%1\"",
+      "favorite": "Dodaj do ulubionych",
+      "unfavorite": "Usuń z ulubionych",
+      "copy_address": "Skopiuj adres serwera",
+      "copy_info": "Skopiuj informacje o serwerze",
+      "edit": "Edytuj",
+      "remove": "Usuń",
+      "online_mode": "Tryb premium",
+      "offline_mode": "Tryb non-premium",
+      "no_player_data": "<dane graczy niedostępne>",
+      "modded_version": "%1 (z modami)",
+      "join_modded_unsupported": "Dołączanie do serwerów z modami nie jest wspierane w tej wersji launchera Betacraft. Zaktualizuj go.",
+      "star_add": "Dodaj do ulubionych",
+      "star_remove": "Usuń z ulubionych",
+      "open_link": {
+        "title": "Otwórz link",
+        "text": "Czy chcesz otworzyć ten adres URL w przeglądarce?\n\n%1"
+      }
+    },
+    "add_local": {
+      "add_title": "Dodaj lokalny serwer",
+      "edit_title": "Edytuj lokalny serwer",
+      "name": "Nazwa: <span style='color: red;'>*</span>",
+      "name_placeholder": "Mój serwer",
+      "address": "Adres: <span style='color: red;'>*</span>",
+      "address_placeholder": "graj.example.com",
+      "description": "Opis:",
+      "description_placeholder": "Opcjonalny opis",
+      "icon": "Ikona:",
+      "icon_select_title": "Wybierz ikonę",
+      "version": "Wersja: <span style='color: red;'>*</span>",
+      "error_title": "Błąd",
+      "image_error": "Nie można wczytać wybranego obrazka.",
+      "validation_title": "Walidacja",
+      "address_required": "Adres serwera jest wymagany.",
+      "version_required": "Wybierz wersję.",
+      "actions": {
+        "add": "Dodaj serwer",
+        "save": "Zapisz",
+        "cancel": "Anuluj",
+        "choose_icon": "Wybierz PNG"
+      }
+    }
+  },
+  "launching": {
+    "fail": "Nie udało się uruchomić!\n Wskazówka: %1",
+    "java_download_fail": "Nie udało się pobrać domyślnej Javy %1 (%2) dla wersji Minecraft %3"
+  },
+  "onboarding": {
+    "language": {
+      "title": "Język",
+      "description": "Wybierz swój język. Tłumaczenia mogą nie być poprawne na 100%.",
+      "column": {
+        "name": "Język",
+        "code": "Kod"
+      }
+    },
+    "preferences": {
+      "title": "Preferencje",
+      "description": "Możesz zmienić je później w Ustawieniach.",
+      "auto_update": {
+        "label": "Automatycznie sprawdzaj aktualizacje",
+        "description": "Przed instalacją launcher zapyta o zgodę."
+      },
+      "crash_reports": {
+        "label": "Wysyłaj raporty o awariach",
+        "description": "Wysyła anonimowe raporty, gdy launcher ulegnie awarii."
+      }
+    },
+    "migration": {
+      "title": "Migracja",
+      "description": "Przenieś instancje i konta z wcześniej używanych launcherów.",
+      "add_installation_picker_title": "Wybierz instalację %1",
+      "column": {
+        "version": "Wersja",
+        "uuid": "UUID",
+        "location": "Ścieżka",
+        "status": "Status"
+      },
+      "status": {
+        "found": "Znaleziono",
+        "missing": "Nie znaleziono"
+      },
+      "empty": {
+        "missing": {
+          "title": "Nie znaleziono instalacji",
+          "description": "Jeśli jest w innym miejscu, możesz dodać ją ręcznie."
+        },
+        "nothing": {
+          "title": "Brak danych do przeniesienia",
+          "description": "Ta instalacja nie ma żadnych instancji ani kont."
+        }
+      },
+      "issues": {
+        "title": "Niektóre instancje wymagają uwagi",
+        "failed": "Nie udało się przenieść tych instancji, więc pozostały bez zmian:\n%1",
+        "incomplete": "Te instancje zostały przeniesione, ale bez części komponentów lub plików:\n%1"
+      },
+      "actions": {
+        "add_installation": "Dodaj instalację",
+        "remove_installation": "Usuń instalację"
+      },
+      "options": {
+        "instances": "Instancje",
+        "microsoft_accounts": "Konta",
+        "move": "Usuń oryginały po migracji (nieodwracalnie)"
+      }
+    },
+    "accounts": {
+      "title": "Konta",
+      "description": "Możesz dodać konto teraz lub później w Ustawieniach."
+    },
+    "progress": {
+      "title": "Przygotowywanie migracji..."
+    },
+    "actions": {
+      "back": "Wstecz",
+      "next": "Dalej",
+      "finish": "Zakończ konfigurację"
+    }
+  },
+  "bottom_bar": {
+    "actions": {
+      "play": "Graj",
+      "kill": "Zatrzymaj"
+    },
+    "status": {
+      "running": "Działa...",
+      "played_for": "Grano przez %1",
+      "group_instances": "Instancje: %1",
+      "launch_stages": {
+        "preparing": "Przygotowywanie...",
+        "launching": "Uruchamianie...",
+        "downloading": "Pobieranie...",
+        "failed": "Błąd!"
+      }
+    },
+    "kill_dialog": {
+      "title": "Wymusić zatrzymanie gry?",
+      "text": "Czy na pewno chcesz wymusić zatrzymanie '%1'? Niezapisany postęp zostanie utracony."
+    }
+  },
+  "status": {
+    "loading": "Wczytywanie...",
+    "download_progress": "Pobieranie: %1 / %2",
+    "java_downloading": "Pobieranie Javy...",
+    "java_download_progress": "Pobieranie Javy: %1 / %2",
+    "changelog_failed": "Nie udało się wczytać listy zmian."
+  },
+  "offline": {
+    "title": "Jesteś offline",
+    "text": "Niektóre funkcje będą niedostępne do czasu przywrócenia połączenia."
+  },
+  "support": {
+    "title": "Podoba Ci się Betacraft?",
+    "text": "Betacraft jest darmowy.\nMożesz wesprzeć jego rozwój na Patreonie!",
+    "actions": {
+      "open": "Patreon",
+      "never": "Nie pokazuj ponownie"
+    }
+  },
+  "updater": {
+    "available": {
+      "title": "Dostępna aktualizacja",
+      "text": "Dostępna jest wersja %1 (obecna: %2).\n\nPobrać i uruchomić ponownie, aby zaktualizować?",
+      "move_required": "Dostępna jest wersja %1 (obecna: %2).\n\nPrzenieś Betacraft z folderu Pobrane, aby aktualizować automatycznie.",
+      "not_writable": "Dostępna jest wersja %1 (obecna: %2).\n\nBetacraft nie może zaktualizować się w tym folderze."
+    },
+    "downloading": {
+      "title": "Aktualizowanie Betacraft",
+      "text": "Pobieranie aktualizacji...",
+      "cancel": "Anuluj"
+    },
+    "failed": {
+      "title": "Aktualizacja nie powiodła się",
+      "download": "Nie udało się pobrać aktualizacji.",
+      "install": "Nie udało się zainstalować aktualizacji.",
+      "relaunch": "Zaktualizowano, ale nie udało się uruchomić ponownie. Otwórz Betacraft ręcznie."
+    }
+  }
+}
