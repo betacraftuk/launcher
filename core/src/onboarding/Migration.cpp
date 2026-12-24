@@ -490,13 +490,13 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance,
         width = std::stoi(widthStr);
     } catch (...) {
         Logger::log("migration", "Failed to read width '%' for instance '%'", {widthStr, instance.path});
-        width = 480;
+        width = 854;
     }
     try {
         height = std::stoi(heightStr);
     } catch (...) {
         Logger::log("migration", "Failed to read height '%' for instance '%'", {heightStr, instance.path});
-        height = 854;
+        height = 480;
     }
 
     std::vector<std::string> addons;
