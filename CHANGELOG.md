@@ -3,7 +3,7 @@ First-time setup can migrate instances and Microsoft accounts from Betacraft v1 
 
 ## Versions and mod loaders
 * Every Minecraft version from 1.6.1 to latest (currently 26.4.1)
-* Fabric, Legacy Fabric, Babric, Ornithe, Forge, NeoForge and Risugami's ModLoader
+* Fabric, Legacy Fabric, Babric, Ornithe, Forge, NeoForge, Risugami's ModLoader and Beta Evolutions
 
 ## Instances
 * Dedicated tab with groups, drag-to-reorder and live status
