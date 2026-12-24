@@ -17,6 +17,8 @@ void LauncherPalette::applyFusionColors(QPalette &palette) {
     const QColor text(255, 255, 255, 0xD8);
     const QColor disabledText(255, 255, 255, 0x3F);
     const QColor placeholderText(255, 255, 255, 0x8C);
+    const QColor link(0x58, 0xA6, 0xFF);
+    const QColor linkVisited(0xBC, 0x8C, 0xFF);
 
     setColors(palette, QPalette::Window, window, window);
     setColors(palette, QPalette::Button, window, window);
@@ -29,6 +31,8 @@ void LauncherPalette::applyFusionColors(QPalette &palette) {
     setColors(palette, QPalette::Text, text, disabledText);
     setColors(palette, QPalette::ButtonText, text, disabledText);
     setColors(palette, QPalette::PlaceholderText, placeholderText, placeholderText);
+    setColors(palette, QPalette::Link, link, disabledText);
+    setColors(palette, QPalette::LinkVisited, linkVisited, disabledText);
 
     setColor(palette, QPalette::Inactive, QPalette::Highlight, inactiveHighlight);
     setColor(palette, QPalette::Inactive, QPalette::HighlightedText, text);

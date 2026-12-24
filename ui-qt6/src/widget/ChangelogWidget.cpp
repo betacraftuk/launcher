@@ -8,11 +8,9 @@
 #include "network/Http.hpp"
 
 ChangelogWidget::ChangelogWidget(QWidget *parent) :
-    TabWidget(parent), _changelog{new QTextEdit(this)}, _loadingLabel{new QLabel(i18n::translate("status.loading"), this)},
+    TabWidget(parent), _changelog{new MarkdownViewer(this)}, _loadingLabel{new QLabel(i18n::translate("status.loading"), this)},
     _changelogLoaded{false} {
-    _changelog->setReadOnly(true);
-    _changelog->setStyleSheet(".QTextEdit { background-image: url(':/assets/stone.png'); color: #e0d0d0; font-size: 15px; }");
-    _changelog->viewport()->setCursor(Qt::ArrowCursor);
+    _changelog->setStyleSheet("MarkdownViewer { background-image: url(':/assets/stone.png'); color: #e0d0d0; }");
 
     _loadingLabel->setAlignment(Qt::AlignCenter);
     _loadingLabel->setStyleSheet("color: #e0d0d0; font-size: 18px; background: transparent;");
@@ -60,7 +58,7 @@ void ChangelogWidget::onChangelogFetched(const QString &content) {
         return;
     }
 
-    _changelog->setMarkdown(content);
+    _changelog->setMarkdownContent(content);
     _loadingLabel->setVisible(false);
     _changelogLoaded = true;
 }
