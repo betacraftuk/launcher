@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <fstream>
 #include <sstream>
+#include <stdexcept>
 
 #include <nlohmann/json.hpp>
 
@@ -80,15 +81,17 @@ void collectInstancesFromRegistered(const nlohmann::json &registered, std::vecto
                 continue;
             }
 
-            nlohmann::json instanceJson;
-            jsonutils::readFile(path, instanceJson);
-            if (!instanceJson.is_object() || !instanceJson.contains("name") || !instanceJson["name"].is_string()) {
-                Logger::log("migration", "Found invalid Betacraft v2 instance json at: %", {path});
-                continue;
-            }
+            try {
+                nlohmann::json instanceJson;
+                jsonutils::readFile(path, instanceJson);
+                const auto name = instanceJson.at("name").get<std::string>();
+                const auto version = instanceJson.value("version", "");
 
-            items.emplace_back(path, instanceJson["name"].get<std::string>(), path, true);
-            items.back().version = instanceJson.value("version", "");
+                items.emplace_back(path, name, path, true);
+                items.back().version = version;
+            } catch (const nlohmann::json::exception &e) {
+                Logger::log("migration", "Found invalid Betacraft v2 instance json at '%': %", {path, e.what()});
+            }
         }
     };
 
@@ -201,10 +204,14 @@ std::vector<MigrationItem> PreviousLauncherMigration::discoverMicrosoftAccounts(
                 continue;
             }
 
-            const std::string uuid = account.value("uuid", account.value("local_uuid", ""));
-            const std::string username = account["username"].get<std::string>();
-            const std::string refreshToken = account["refresh_token"].get<std::string>();
-            items.emplace_back(uuid.empty() ? username : uuid, username.empty() ? uuid : username, uuid, refreshToken, true);
+            try {
+                const std::string uuid = account.value("uuid", account.value("local_uuid", ""));
+                const std::string username = account["username"].get<std::string>();
+                const std::string refreshToken = account["refresh_token"].get<std::string>();
+                items.emplace_back(uuid.empty() ? username : uuid, username.empty() ? uuid : username, uuid, refreshToken, true);
+            } catch (const nlohmann::json::exception &e) {
+                Logger::log("migration", "Found invalid Microsoft account in '%': %", {accFile.string(), e.what()});
+            }
         }
     }
 
@@ -379,20 +386,38 @@ std::vector<MigrationItem> PreviousLauncherMigration::discoverInstances() const 
     return {};
 }
 
+void removeOriginal(const std::string &directory) {
+    Logger::log("migration", "Removing original Betacraft instance %", {directory});
+    try {
+        FileSystem::removeDir(directory);
+    } catch (const std::exception &e) {
+        Logger::log("migration", "Failed to remove original Betacraft instance '%': %", {directory, e.what()});
+    }
+}
+
+int parseMemory(const std::string &value) {
+    int memory;
+    try {
+        memory = std::stoi(value);
+    } catch (const std::exception &) {
+        Logger::log("migration", "Ignoring invalid memory amount '%'", {value});
+        return -1;
+    }
+
+    if (stringutils::ends_with(value, "G")) {
+        return memory * 1024;
+    }
+    return stringutils::ends_with(value, "M") ? memory : -1;
+}
+
 std::string filterJvmArgs(Instance &newInstance, const std::string &jvmArgs, const char combine) {
     std::vector<std::string> args;
     stringutils::split(jvmArgs, combine, args);
     std::string newArgs;
     for (auto &arg : args) {
         if (stringutils::starts_with(arg, "-Xmx")) {
-            std::string maxMemStr = arg.substr(std::strlen("-Xmx"), arg.length() - 1);
-            if (maxMemStr.empty()) {
-                continue;
-            }
-            int maxMem = std::stoi(maxMemStr);
-            if (stringutils::ends_with(arg, "G")) {
-                maxMem *= 1024;
-            } else if (!stringutils::ends_with(arg, "M")) {
+            const int maxMem = parseMemory(arg.substr(std::strlen("-Xmx")));
+            if (maxMem < 0) {
                 continue; // skip invalid
             }
             newInstance.setMaxMemory(maxMem);
@@ -400,14 +425,8 @@ std::string filterJvmArgs(Instance &newInstance, const std::string &jvmArgs, con
                 newInstance.setMinMemory(maxMem);
             }
         } else if (stringutils::starts_with(arg, "-Xms")) {
-            std::string minMemStr = arg.substr(std::strlen("-Xms"), arg.length() - 1);
-            if (minMemStr.empty()) {
-                continue;
-            }
-            int minMem = std::stoi(minMemStr);
-            if (stringutils::ends_with(arg, "G")) {
-                minMem *= 1024;
-            } else if (!stringutils::ends_with(arg, "M")) {
+            const int minMem = parseMemory(arg.substr(std::strlen("-Xms")));
+            if (minMem < 0) {
                 continue; // skip invalid
             }
             newInstance.setMinMemory(minMem);
@@ -425,7 +444,7 @@ std::string filterJvmArgs(Instance &newInstance, const std::string &jvmArgs, con
     return newArgs;
 }
 
-void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance) {
+void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance, std::string &newDirectory) {
     std::ifstream instanceConfigStream(instance.path);
 
     std::string name;
@@ -484,8 +503,7 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance)
     stringutils::split(addonsStr, ',', addons);
 
     if (version.empty() || gameDir.empty() || name.empty()) {
-        Logger::log("migration", "Failed to migrate Betacraft v1 instance at '%': not a valid v1 instance config file", {instance.path});
-        return;
+        throw std::runtime_error("not a valid v1 instance config file");
     }
 
     fs::path launcherDir(v1BetacraftRoot());
@@ -500,7 +518,11 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance)
 
         while (getline(versionConfigStream, line)) {
             std::vector<std::string> kv;
-            stringutils::split(line, ':', kv);
+            stringutils::splitKV(line, ':', kv);
+
+            if (kv.size() < 2) {
+                continue;
+            }
 
             if (kv.at(0) == "proxy-args") {
                 proxyArgs = kv.at(1);
@@ -517,6 +539,7 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance)
     }
 
     Instance newInstance(name, "", baseVersion);
+    newDirectory = newInstance.getDirectory();
     newInstance.setWidth(width);
     newInstance.setHeight(height);
 
@@ -654,9 +677,6 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance)
 
     newInstance.create();
 
-    auto instanceGroup = std::make_shared<InstanceGroup>(newInstance.getPath());
-    InstanceList::addGroup(instanceGroup);
-
     FileSystem::makePath(newInstance.getGameDirectory());
 
     const auto iconPath = launcherDir / "launcher" / "instances" / (name + ".png");
@@ -664,27 +684,28 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance)
         FileSystem::copy(iconPath.string(), newInstance.getDirectory() + "instance_icon.png");
     }
 
-    if (!FileSystem::exists(gameDir)) {
-        return;
+    const bool hasGameDir = FileSystem::exists(gameDir);
+    if (hasGameDir) {
+        FileSystem::copyDir(gameDir, newInstance.getGameDirectory());
     }
 
-    FileSystem::copyDir(gameDir, newInstance.getGameDirectory());
-    if (plan.transferMode == InstanceTransferMode::Move) {
-        Logger::log("migration", "Removing Betacraft v1 instance %", {gameDir});
-        FileSystem::removeDir(gameDir);
+    InstanceList::addGroup(std::make_shared<InstanceGroup>(newInstance.getPath()));
+
+    if (hasGameDir && plan.transferMode == InstanceTransferMode::Move) {
+        removeOriginal(gameDir);
     }
 }
 
-void migrateV2Instance(const MigrationPlan &plan, const MigrationItem &instance) {
+void migrateV2Instance(const MigrationPlan &plan, const MigrationItem &instance, std::string &newDirectory) {
     nlohmann::json oldJson;
     jsonutils::readFile(instance.path, oldJson);
 
     if (!oldJson.is_object() || !oldJson.contains("name") || !oldJson.contains("version")) {
-        Logger::log("migration", "Failed to migrate Betacraft v2 instance at '%': not a valid v2 instance json", {instance.path});
-        return;
+        throw std::runtime_error("not a valid v2 instance json");
     }
 
     Instance newInstance(oldJson["name"].get<std::string>(), "", oldJson["version"].get<std::string>());
+    newDirectory = newInstance.getDirectory();
     newInstance.setWidth(oldJson.value("width", 854));
     newInstance.setHeight(oldJson.value("height", 480));
     newInstance.setFullscreen(oldJson.value("fullscreen", false));
@@ -777,9 +798,6 @@ void migrateV2Instance(const MigrationPlan &plan, const MigrationItem &instance)
 
     newInstance.create();
 
-    auto instanceGroup = std::make_shared<InstanceGroup>(newInstance.getPath());
-    InstanceList::addGroup(instanceGroup);
-
     FileSystem::makePath(newInstance.getGameDirectory());
 
     auto iconPath = instanceDir / "instance_icon.png";
@@ -800,16 +818,45 @@ void migrateV2Instance(const MigrationPlan &plan, const MigrationItem &instance)
 #endif
 
     for (auto &expectedGameDir : expectedGameDirs) {
-        if (!FileSystem::exists(expectedGameDir)) {
-            continue;
-        }
-
-        FileSystem::copyDir(expectedGameDir, newInstance.getGameDirectory());
-        if (plan.transferMode == InstanceTransferMode::Move) {
-            Logger::log("migration", "Removing 2023 Betacraft v2 instance %", {expectedGameDir});
-            FileSystem::removeDir(expectedGameDir);
+        if (FileSystem::exists(expectedGameDir)) {
+            FileSystem::copyDir(expectedGameDir, newInstance.getGameDirectory());
         }
     }
+
+    InstanceList::addGroup(std::make_shared<InstanceGroup>(newInstance.getPath()));
+
+    if (plan.transferMode != InstanceTransferMode::Move) {
+        return;
+    }
+
+    for (auto &expectedGameDir : expectedGameDirs) {
+        if (FileSystem::exists(expectedGameDir)) {
+            removeOriginal(expectedGameDir);
+        }
+    }
+}
+
+MigrationProgress migrateBetacraftInstance(const MigrationPlan &plan, const MigrationItem &instance) {
+    MigrationProgress progress;
+    progress.name = instance.name;
+
+    const bool isV1 = plan.source == MigrationSource::LauncherV1;
+    std::string newDirectory;
+    try {
+        if (isV1) {
+            migrateV1Instance(plan, instance, newDirectory);
+        } else {
+            migrateV2Instance(plan, instance, newDirectory);
+        }
+    } catch (const std::exception &e) {
+        Logger::log("migration", "Failed to migrate Betacraft % instance at '%': %", {isV1 ? "v1" : "v2", instance.path, e.what()});
+        if (!newDirectory.empty()) {
+            std::error_code ec;
+            fs::remove_all(newDirectory, ec);
+        }
+        progress.fail = true;
+    }
+    return progress;
 }
 
 void PreviousLauncherMigration::addToGroup(const std::string &instancePath, const std::string &name) {
@@ -904,10 +951,8 @@ bool PreviousLauncherMigration::migrate(const MigrationPlan &plan,
         MigrationProgress progress;
         if (plan.source == MigrationSource::MultiMcPrism) {
             progress = migratePrismInstance(plan, instance);
-        } else if (plan.source == MigrationSource::LauncherV2_2023) {
-            migrateV2Instance(plan, instance);
-        } else if (plan.source == MigrationSource::LauncherV1) {
-            migrateV1Instance(plan, instance);
+        } else {
+            progress = migrateBetacraftInstance(plan, instance);
         }
 
         ++current;
@@ -929,25 +974,29 @@ bool PreviousLauncherMigration::migrate(const MigrationPlan &plan,
         progressCallback({current, total, makeProgressMessage("Preparing Microsoft account migration: ", account.name)});
         Logger::log("migration", "Migrating Microsoft account '%'", {account.name});
 
-        if (AccountList::get(account.path) == nullptr) {
-            const auto result = MicrosoftAuth(account.refreshToken).authenticate([&accountStageCallback, &account](MicrosoftAuth::Stage stage) {
-                if (accountStageCallback) {
-                    accountStageCallback(account, stage);
-                }
-            });
+        try {
+            if (AccountList::get(account.path) == nullptr) {
+                const auto result = MicrosoftAuth(account.refreshToken).authenticate([&accountStageCallback, &account](MicrosoftAuth::Stage stage) {
+                    if (accountStageCallback) {
+                        accountStageCallback(account, stage);
+                    }
+                });
 
-            if (result->hasFailed()) {
-                Logger::log("migration", "Failed to migrate Microsoft account '%'", {account.name});
-            } else {
-                Logger::log("migration", "Migrated Microsoft account '%'", {account.name});
-                const auto acc = *result->getAccount();
-                AccountList::add(acc);
-                if (account.selected) {
-                    AccountList::select(acc.getUuid());
+                if (result->hasFailed()) {
+                    Logger::log("migration", "Failed to migrate Microsoft account '%'", {account.name});
+                } else {
+                    Logger::log("migration", "Migrated Microsoft account '%'", {account.name});
+                    const auto acc = *result->getAccount();
+                    AccountList::add(acc);
+                    if (account.selected) {
+                        AccountList::select(acc.getUuid());
+                    }
                 }
+            } else {
+                Logger::log("migration", "Microsoft account '%' already exists", {account.name});
             }
-        } else {
-            Logger::log("migration", "Microsoft account '%' already exists", {account.name});
+        } catch (const std::exception &e) {
+            Logger::log("migration", "Failed to migrate Microsoft account '%': %", {account.name, e.what()});
         }
 
         ++current;
