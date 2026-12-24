@@ -4,7 +4,7 @@
     "server_list": "Lista serwerów",
     "settings": "Ustawienia",
     "news": "Newsy",
-    "about": "O nas"
+    "about": "O Betacraft"
   },
   "instance": {
     "edit": {
@@ -443,7 +443,7 @@
   },
   "about": {
     "tabs": {
-      "about": "O nas",
+      "about": "O Betacraft",
       "credits": "Zaangażowani",
       "license": "Licencja"
     },
