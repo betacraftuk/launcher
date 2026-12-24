@@ -555,7 +555,7 @@ void migrateV1Instance(const MigrationPlan &plan, const MigrationItem &instance)
             if (!manifestVersion.empty() && VersionList::_manifestCache->download(manifestVersion, unusedResponse)) {
                 auto major = Version(manifestVersion).getRecommendedMajorJava();
                 auto defJava = JavaList::getDefault(major);
-                if (FileSystem::getAbsolutePath(defJava->getPath()) == FileSystem::getAbsolutePath(javaPath)) {
+                if (defJava != nullptr && FileSystem::getAbsolutePath(defJava->getPath()) == FileSystem::getAbsolutePath(javaPath)) {
                     setCustomJava = false;
                 }
             }
