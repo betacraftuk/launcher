@@ -490,17 +490,21 @@ void Loader::merge(nlohmann::json &version, const nlohmann::json &profile, const
             std::string loaderVersion;
             const auto key = libraryKey(lib, loaderVersion);
             bool keepBase = false;
-            for (auto it = libraries.begin(); it != libraries.end(); ++it) {
-                std::string baseVersion;
-                if (libraryKey(*it, baseVersion) != key) {
-                    continue;
+            if (!key.empty()) {
+                for (auto it = libraries.begin(); it != libraries.end();) {
+                    std::string baseVersion;
+                    if (libraryKey(*it, baseVersion) != key) {
+                        ++it;
+                        continue;
+                    }
+
+                    if (baseVersion == loaderVersion) {
+                        keepBase = true;
+                        ++it;
+                    } else {
+                        it = libraries.erase(it);
+                    }
                 }
-                if (baseVersion == loaderVersion) {
-                    keepBase = true;
-                } else {
-                    libraries.erase(it);
-                }
-                break;
             }
 
             if (!keepBase) {
@@ -509,6 +513,10 @@ void Loader::merge(nlohmann::json &version, const nlohmann::json &profile, const
         }
     }
     libraries.insert(libraries.begin(), added.begin(), added.end());
+
+    if (profile.contains("mainJar") && profile["mainJar"].is_object()) {
+        version["mainJar"] = profile["mainJar"];
+    }
 
     if (profile.contains("mainClass")) {
         version["mainClass"] = profile["mainClass"];
@@ -525,7 +533,12 @@ void Loader::merge(nlohmann::json &version, const nlohmann::json &profile, const
             if (!target.is_array()) {
                 target = nlohmann::json::array();
             }
+
             for (const auto &argument : kind.value()) {
+                if (kind.key() == "jvm" && argument.is_object() && std::find(target.begin(), target.end(), argument) != target.end()) {
+                    continue;
+                }
+
                 target.push_back(argument);
             }
         }
