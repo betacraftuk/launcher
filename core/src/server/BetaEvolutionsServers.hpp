@@ -16,6 +16,7 @@ struct BetaEvolutionsServer {
 
 static const BetaEvolutionsServer BETA_EVOLUTIONS_SERVERS[] = {
     {"mc.retromc.org", "RetroMC"},
+    {"betamc.org", "BetaMC"},
 };
 
 // address is "host" or "host:port". Returns nullptr when the server is not on the list.
