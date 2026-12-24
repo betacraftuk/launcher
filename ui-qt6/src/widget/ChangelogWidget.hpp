@@ -1,9 +1,9 @@
 #pragma once
 #include <QFutureWatcher>
 #include <QLabel>
-#include <QTextEdit>
 #include <QWidget>
 
+#include "MarkdownViewer.hpp"
 #include "TabWidget.hpp"
 
 class ChangelogWidget final : public TabWidget {
@@ -14,7 +14,7 @@ public:
     void loadChangelog(const std::string &url);
 
 private:
-    QTextEdit *_changelog;
+    MarkdownViewer *_changelog;
     QLabel *_loadingLabel;
     bool _changelogLoaded;
     QFutureWatcher<QString> _watcher;
