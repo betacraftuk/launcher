@@ -13,6 +13,12 @@ public:
     static nlohmann::json normalize(const nlohmann::json &component);
     static std::string getName(const nlohmann::json &component, const std::string &file);
     static std::string getVersion(const nlohmann::json &component);
-    static void apply(Game::LaunchContext &data);
+    static int getRecommendedJava(const std::shared_ptr<Instance> &instance);
+    static void apply(Game::LaunchContext &data, bool base);
+
+private:
+    static bool isBase(const nlohmann::json &component);
+    static bool replacesLwjgl(const nlohmann::json &component);
+    static void stripLwjgl(nlohmann::json &version);
 };
 } // namespace core

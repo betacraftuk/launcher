@@ -10,6 +10,7 @@
 #include "../util/JsonUtils.hpp"
 #include "../util/StringUtils.hpp"
 #include "../version/VersionList.hpp"
+#include "CustomComponent.hpp"
 
 #ifndef PATCHES_URL
 #define PATCHES_URL META_URL "/launcher/patches.json"
@@ -422,41 +423,48 @@ bool ComponentList::isApplicable(const std::string &id, const std::shared_ptr<In
 
 JavaDefault ComponentList::getRecommendedJava(const std::shared_ptr<Instance> &instance, const std::string &minecraftVersion,
     const std::string &loaderUid, const JavaDefault fallback) {
+    int preferred = 0;
     const auto manifest = fetch(true);
     const auto components = getComponents(manifest);
-    if (components == nullptr) {
-        return fallback;
-    }
+    if (components != nullptr) {
+        auto data = makeContext(instance, minecraftVersion);
+        data.loaderUid = loaderUid;
 
-    auto data = makeContext(instance, minecraftVersion);
-    data.loaderUid = loaderUid;
+        for (const auto &component : *components) {
+            if (!component.is_object()
+                || !data.instance->isComponentEnabled(component.value("id", ""))
+                || !shouldApplyComponent(component, data)) {
+                continue;
+            }
 
-    int preferred = 0;
-    for (const auto &component : *components) {
-        if (!component.is_object() || !data.instance->isComponentEnabled(component.value("id", "")) ||
-            !shouldApplyComponent(component, data)) {
-            continue;
-        }
+            const auto ops = getOps(component, *data.instance);
+            if (ops == nullptr) {
+                continue;
+            }
 
-        const auto ops = getOps(component, *data.instance);
-        if (ops == nullptr) {
-            continue;
-        }
-        for (const auto &op : *ops) {
-            if (op.is_object() && op.value("op", "") == "javaVersion" && op.contains("value") && op["value"].is_number_integer()) {
-                preferred = op["value"].get<int>();
+            for (const auto &op : *ops) {
+                if (op.is_object() && op.value("op", "") == "javaVersion" && op.contains("value") && op["value"].is_number_integer()) {
+                    preferred = op["value"].get<int>();
+                }
             }
         }
+    }
+
+    const auto customJava = CustomComponent::getRecommendedJava(instance);
+    if (customJava > 0) {
+        preferred = customJava;
     }
 
     if (preferred <= 0) {
         return fallback;
     }
+
     for (const auto def : defaults) {
         if (def >= preferred) {
             return def;
         }
     }
+
     return defaults.back();
 }
 

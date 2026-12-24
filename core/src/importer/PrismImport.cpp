@@ -471,17 +471,23 @@ void PrismImport::importContents(Instance &instance, const PrismSource &source, 
             instance.setLoader(loaderUid, resolved);
             continue;
         }
-        if (isLoaderComponent(uid)) {
+        const bool isBaseComponent = uid == "net.minecraft" || uid == "org.lwjgl" || uid == "org.lwjgl3";
+        if (isLoaderComponent(uid) && !isBaseComponent) {
             continue;
         }
 
         std::string patchText;
         nlohmann::json patch;
         const bool hasPatch = readPatch(source, uid, patchText);
+        if (isBaseComponent && !hasPatch) {
+            continue;
+        }
+
         if (isLegacyFix(uid + " " + component.value("cachedName", "") + " " + patchText)) {
             hasLegacyFix = true;
             continue;
         }
+
         if (!hasPatch) {
             result.unsupportedComponents.push_back(component.value("cachedName", uid));
             continue;

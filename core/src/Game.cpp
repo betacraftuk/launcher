@@ -109,8 +109,17 @@ void Game::queueDownload(const std::string &url, const std::string &dest, const 
 
 bool Game::isDownloaded(const Downloadable &item) {
     try {
-        return FileSystem::exists(item.destination) && (item.size == 0 || FileSystem::getSize(item.destination) == item.size) &&
-            (item.sha1.empty() || FileSystem::getSha1(item.destination) == item.sha1);
+        if (!FileSystem::exists(item.destination)) {
+            return false;
+        }
+
+        if (!item.sha1.empty()) {
+            std::string expected = item.sha1;
+            std::transform(expected.begin(), expected.end(), expected.begin(), ::tolower);
+            return FileSystem::getSha1(item.destination) == expected;
+        }
+
+        return item.size == 0 || FileSystem::getSize(item.destination) == item.size;
     } catch (const std::exception &) {
         return false;
     }
@@ -298,29 +307,21 @@ bool Game::downloadParallel(Http::Result &failure) {
 
 void Game::queueClient(const LaunchContext &context) {
     const auto &j = context.version;
-    if (!j.contains("downloads") || !j["downloads"].contains("client")) {
-        return;
+    if (context.instance->getBaseJar().empty()) {
+        if (j.contains("mainJar") && j["mainJar"].is_object()) {
+            queueLib(j["mainJar"]);
+        } else if (j.contains("downloads")
+            && j["downloads"].contains("client")
+            && j["downloads"]["client"].contains("url")
+        ) {
+            const auto &client = j["downloads"]["client"];
+            const uint64_t expectedSize = client.value("size", static_cast<uint64_t>(0));
+            const std::string expectedSha1 = client.value("sha1", "");
+            queueDownload(client["url"].get<std::string>(), "versions/" + j["id"].get<std::string>() + ".jar", expectedSize, expectedSha1);
+        }
     }
 
-    if (!j["downloads"]["client"].contains("url")) {
-        return;
-    }
-
-    uint64_t expectedSize;
-    if (j["downloads"]["client"].contains("size")) {
-        expectedSize = j["downloads"]["client"]["size"].get<uint64_t>();
-    } else {
-        expectedSize = 0;
-    }
-
-    std::string expectedSha1;
-    if (j["downloads"]["client"].contains("sha1")) {
-        expectedSha1 = j["downloads"]["client"]["sha1"].get<std::string>();
-    }
-
-    queueDownload(j["downloads"]["client"]["url"].get<std::string>(), "versions/" + j["id"].get<std::string>() + ".jar", expectedSize, expectedSha1);
-
-    if (!j["downloads"].contains("server")) {
+    if (!j.contains("downloads") || !j["downloads"].contains("server")) {
         return;
     }
 
@@ -328,22 +329,18 @@ void Game::queueClient(const LaunchContext &context) {
         return;
     }
 
-    uint64_t serverExpectedSize;
-    if (j["downloads"]["server"].contains("size")) {
-        serverExpectedSize = j["downloads"]["server"]["size"].get<uint64_t>();
-    } else {
-        serverExpectedSize = 0;
+    const auto &server = j["downloads"]["server"];
+    if (!server.contains("url")) {
+        return;
     }
 
-    std::string serverExpectedSha1;
-    if (j["downloads"]["server"].contains("sha1")) {
-        serverExpectedSha1 = j["downloads"]["server"]["sha1"].get<std::string>();
-    }
+    const uint64_t serverExpectedSize = server.value("size", static_cast<uint64_t>(0));
+    const std::string serverExpectedSha1 = server.value("sha1", "");
 
     auto serverLoc = context.instance->getDirectory();
     serverLoc += "server/minecraft_server.jar";
 
-    queueDownload(j["downloads"]["server"]["url"].get<std::string>(), serverLoc, serverExpectedSize, serverExpectedSha1);
+    queueDownload(server["url"].get<std::string>(), serverLoc, serverExpectedSize, serverExpectedSha1);
 }
 
 void Game::queueLoaderFiles(const LaunchContext &context) {
@@ -419,66 +416,88 @@ bool Game::isRuleMet(const nlohmann::json &rule, const LaunchContext &data) {
     }
 
     if (rule.contains("os")) {
-        auto &os = rule["os"];
+        const auto &os = rule["os"];
+        const auto canonicalArch = [](const std::string &a) -> std::string {
+            if (a == "x86" || a == "x86_32")
+                return "x86_32";
+            if (a == "aarch64" || a == "arm64")
+                return "aarch64";
+            if (a == "amd64" || a == "x86_64")
+                return "x86_64";
+            if (a == "ppc" || a == "ppc32")
+                return "ppc32";
+            if (a == "ppc64")
+                return "ppc64";
+            if (a == "ia64")
+                return "ia64";
+            return "";
+        };
+
+        const auto canonicalOs = [](const std::string &o) -> std::string {
+            if (o == "osx" || o == "macos" || o == "macosx")
+                return "macos";
+            if (o == "windows" || o == "win")
+                return "windows";
+            if (o == "linux")
+                return "linux";
+            if (o == "freebsd")
+                return "freebsd";
+            if (o == "openbsd")
+                return "openbsd";
+            return "";
+        };
+
         if (os.contains("arch")) {
-            auto wantedArch = os["arch"].get<std::string>();
-
-            const auto canonicalArch = [](const std::string &a) -> std::string {
-                if (a == "x86" || a == "x86_32")
-                    return "x86_32";
-                if (a == "aarch64" || a == "arm64")
-                    return "aarch64";
-                if (a == "amd64" || a == "x86_64")
-                    return "x86_64";
-                if (a == "ppc" || a == "ppc32")
-                    return "ppc32";
-                if (a == "ppc64")
-                    return "ppc64";
-                if (a == "ia64")
-                    return "ia64";
-                return "";
-            }(wantedArch);
-
-            if (!canonicalArch.empty()) {
-                if (FileSystem::getArch() != canonicalArch) {
-                    return false;
-                }
-            } else {
+            const auto wantedArch = os["arch"].get<std::string>();
+            const auto arch = canonicalArch(wantedArch);
+            if (arch.empty()) {
                 Logger::log("game", "Unknown arch in rule: %", {wantedArch});
+                return false;
+            }
+
+            if (FileSystem::getArch() != arch) {
+                return false;
             }
         }
 
         if (os.contains("name")) {
             const auto wantedOS = os["name"].get<std::string>();
-            const auto canonicalOs = [](const std::string &o) -> std::string {
-                if (o == "osx" || o == "macos" || o == "macosx")
-                    return "macos";
-                if (o == "windows" || o == "win")
-                    return "windows";
-                if (o == "linux")
-                    return "linux";
-                if (o == "freebsd")
-                    return "freebsd";
-                if (o == "openbsd")
-                    return "openbsd";
-                return "";
-            }(wantedOS);
+            const auto dash = wantedOS.find('-');
+            const auto osPart = dash == std::string::npos ? wantedOS : wantedOS.substr(0, dash);
+            const auto archPart = dash == std::string::npos ? std::string() : wantedOS.substr(dash + 1);
 
-            if (!canonicalOs.empty()) {
-                if (FileSystem::getOs() != canonicalOs) {
+            const auto osName = canonicalOs(osPart);
+            if (osName.empty()) {
+                Logger::log("game", "Unknown OS in rule: %", {wantedOS});
+                return false;
+            }
+
+            if (FileSystem::getOs() != osName) {
+                return false;
+            }
+
+            if (!archPart.empty()) {
+                const auto arch = canonicalArch(archPart);
+                if (arch.empty()) {
+                    Logger::log("game", "Unknown arch in rule: %", {wantedOS});
                     return false;
                 }
-            } else {
-                Logger::log("game", "Unknown OS in rule: %", {wantedOS});
+
+                if (FileSystem::getArch() != arch) {
+                    return false;
+                }
             }
         }
-        // ignore version for now
     }
 
     return true;
 }
 
 bool Game::shouldApply(const nlohmann::json &rules, const LaunchContext &data) {
+    if (rules.empty()) {
+        return true;
+    }
+
     std::string action = "disallow";
 
     for (const auto &rule : rules) {
@@ -492,6 +511,11 @@ bool Game::shouldApply(const nlohmann::json &rules, const LaunchContext &data) {
 
 std::string Game::getLibraryPath(const nlohmann::json &lib) {
     auto name = lib["name"].get<std::string>();
+    const auto at = name.find('@');
+    if (at != std::string::npos) {
+        name = name.substr(0, at);
+    }
+
     const long size = std::count(name.begin(), name.end(), ':');
 
     std::vector<std::string> pathParts;
@@ -1008,8 +1032,13 @@ std::string craftError(const std::string &what, const Http::Result &result) {
 std::string Game::getBaseJar(const std::shared_ptr<Instance> &instance, const nlohmann::json &version) {
     const auto baseJar = instance->getBaseJar();
     if (!baseJar.empty()) {
-        return baseJar;
+        return FileSystem::getAbsolutePath(baseJar);
     }
+
+    if (version.contains("mainJar") && version["mainJar"].is_object() && version["mainJar"].contains("name")) {
+        return FileSystem::getLibraryDirectory() + getLibraryPath(version["mainJar"]) + ".jar";
+    }
+
     const auto id = version.contains("jar") ? version["jar"].get<std::string>() : version["id"].get<std::string>();
     return FileSystem::getWorkingDirectory() + "versions/" + id + ".jar";
 }
@@ -1137,6 +1166,8 @@ std::vector<std::string> Game::prepareRunCommand(
     ComponentList::apply(data, "base", componentResult);
     Logger::log("game", "Base components applied");
 
+    CustomComponent::apply(data, true);
+
     const auto loaderError = Loader::prepare(data);
     if (!loaderError.empty()) {
         return {loaderError};
@@ -1144,7 +1175,7 @@ std::vector<std::string> Game::prepareRunCommand(
     ComponentList::apply(data, "loader", componentResult);
     Logger::log("game", "Loader prepared");
 
-    CustomComponent::apply(data);
+    CustomComponent::apply(data, false);
 
     queueClient(data);
     queueLoaderFiles(data);
