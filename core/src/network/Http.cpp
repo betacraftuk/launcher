@@ -215,8 +215,13 @@ Http::Result Http::downloadOnce(const std::string &url, const std::string &desti
     }
 
     std::string mismatch;
-    if (options.size != 0 && FileSystem::getSize(partial) != options.size) {
-        mismatch = "expected " + std::to_string(options.size) + " bytes, got " + std::to_string(FileSystem::getSize(partial));
+    if (!options.sha256.empty()) {
+        std::string expected = options.sha256;
+        std::transform(expected.begin(), expected.end(), expected.begin(), ::tolower);
+        const std::string actual = sha256utils::fromFile(partial);
+        if (actual != expected) {
+            mismatch = "expected sha256 " + expected + ", got " + actual;
+        }
     } else if (!options.sha1.empty()) {
         std::string expected = options.sha1;
         std::transform(expected.begin(), expected.end(), expected.begin(), ::tolower);
@@ -224,13 +229,8 @@ Http::Result Http::downloadOnce(const std::string &url, const std::string &desti
         if (actual != expected) {
             mismatch = "expected sha1 " + expected + ", got " + actual;
         }
-    } else if (!options.sha256.empty()) {
-        std::string expected = options.sha256;
-        std::transform(expected.begin(), expected.end(), expected.begin(), ::tolower);
-        const std::string actual = sha256utils::fromFile(partial);
-        if (actual != expected) {
-            mismatch = "expected sha256 " + expected + ", got " + actual;
-        }
+    } else if (options.size != 0 && FileSystem::getSize(partial) != options.size) {
+        mismatch = "expected " + std::to_string(options.size) + " bytes, got " + std::to_string(FileSystem::getSize(partial));
     }
 
     if (!mismatch.empty()) {
