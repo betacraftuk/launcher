@@ -1,3 +1,14 @@
+# 26.12.1
+## Interface
+* Native Markdown viewer for the changelog
+* German translation, updated Polish and Russian translations
+
+## Fixes
+* Missing Windows executable icon
+* Crashes during Betacraft migration
+* More graceful handling of migration failures
+* Better compatibility with MultiMC / Prism Launcher modpacks
+
 # 26.12
 First-time setup can migrate instances and Microsoft accounts from Betacraft v1 and v2, or instances from MultiMC and Prism Launcher.
 

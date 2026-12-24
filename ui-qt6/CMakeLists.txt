@@ -42,6 +42,7 @@ if(MSVC)
 endif()
 if(WIN32)
     target_link_libraries(betacraft-launcher PRIVATE dbghelp dwmapi)
+    target_sources(betacraft-launcher PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/assets/betacraft.rc")
 endif()
 set_target_properties(betacraft-launcher PROPERTIES
     OUTPUT_NAME "Betacraft"
