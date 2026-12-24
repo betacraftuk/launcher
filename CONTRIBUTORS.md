@@ -4,6 +4,10 @@
 <br/>[Kazu](https://github.com/KazuOfficial)
 <br/>
 
+## Translators
+ICEMAN
+<br/>
+
 ## Donators
 Chris B.
 <br/>Colin B.

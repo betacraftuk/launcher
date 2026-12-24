@@ -26,6 +26,7 @@
     </qresource>
     <qresource prefix="/lang">
         <file alias="languages.json">../assets/lang/languages.json</file>
+        <file alias="de-DE.json">../assets/lang/de-DE.json</file>
         <file alias="en-GB.json">../assets/lang/en-GB.json</file>
         <file alias="en-US.json">../assets/lang/en-US.json</file>
         <file alias="pl-PL.json">../assets/lang/pl-PL.json</file>

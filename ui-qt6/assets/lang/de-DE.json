@@ -1,0 +1,662 @@
+{
+  "tabs": {
+    "instances": "Profile",
+    "server_list": "Server",
+    "settings": "Einstellungen",
+    "news": "Neuigkeiten",
+    "about": "Über Betacraft"
+  },
+  "instance": {
+    "edit": {
+      "title": "Profil „%1“ bearbeiten",
+      "tab": {
+        "appearance": {
+          "title": "Darstellung",
+          "name": "Profilname",
+          "display": {
+            "title": "Anzeige",
+            "window_size": "Fenstergröße:",
+            "options": {
+              "maximize": "Maximieren",
+              "fullscreen": "Vollbildmodus"
+            }
+          },
+          "launcher_behavior": {
+            "title": "Launcher-Verhalten"
+          },
+          "icon": {
+            "title": "Profilbild",
+            "browse": {
+              "prompt": {
+                "title": "Profilbild auswählen",
+                "format": "Bilddateien %1"
+              }
+            },
+            "actions": {
+              "change": "Profilbild ändern",
+              "reset": "Profilbild zurücksetzen"
+            }
+          },
+          "options": {
+            "game_log": "Protokoll anzeigen",
+            "keep_open": "Launcher geöffnet lassen"
+          }
+        },
+        "game": {
+          "title": "Spiel",
+          "list": {
+            "column": {
+              "name": "Name",
+              "version": "Version"
+            },
+            "jar_mods": ".jar-Mods",
+            "core_mods": "Core-Mods",
+            "mods": "Mods",
+            "no_jar_mods": "Keine .jar-Mods installiert",
+            "no_core_mods": "Keine Core-Mods installiert",
+            "no_mods": "Keine Mods installiert",
+            "latest": "Neueste (%1)",
+            "auto_update": "Empfohlen (Automatische Aktualisierung)",
+            "loader_core": "Mod-Loader",
+            "mappings": "Mappings",
+            "not_installed": "Wird beim nächsten Start heruntergeladen"
+          },
+          "actions": {
+            "install_loader": "Mod-Loader installieren",
+            "change_loader": "Mod-Loader ändern",
+            "change_version": "Version ändern",
+            "remove": "Entfernen",
+            "move_up": "Nach oben",
+            "move_down": "Nach unten",
+            "add_to_jar": "Zur .jar-Datei hinzufügen",
+            "replace_jar": ".jar-Datei ersetzen",
+            "add_mod": "Mods hinzufügen",
+            "mods_folder": "Mod-Ordner",
+            "add_to_jar_dialog_title": "Datei zum Hinzufügen zur .jar-Datei auswählen",
+            "replace_jar_dialog_title": "Datei zum Ersetzen der .jar-Datei auswählen",
+            "add_mod_dialog_title": "Mods zum Hinzufügen auswählen",
+            "add_component": "Komponente hinzufügen",
+            "edit_component": "Komponente bearbeiten",
+            "add_component_dialog_title": "JSON-Komponenten zum Hinzufügen auswählen"
+          },
+          "version_dialog": {
+            "title": "Version %1",
+            "label": "Version:"
+          },
+          "component_invalid": {
+            "title": "Ungültige Komponente",
+            "text": "%1 ist keine gültige JSON-Komponente."
+          },
+          "jar_mod_detected": {
+            "title": ".jar-Mods erkannt",
+            "text": "Folgende Dateien sind vermutlich .jar-Mods statt regulärer Mods:\n\n%1\n\nStattdessen zur .jar-Datei hinzufügen?"
+          },
+          "core_mod_detected": {
+            "title": "Core-Mods erkannt",
+            "text": "Folgende Dateien sind Forge-Core-Mods statt regulärer Mods:\n\n%1\n\nStattdessen als Forge-Core-Mods hinzufügen?"
+          },
+          "loader_removed": {
+            "title": "Mod-Loader entfernt",
+            "text": "%1 ist für Minecraft %2 nicht verfügbar und wurde aus diesem Profil entfernt."
+          }
+        },
+        "java": {
+          "title": "Java",
+          "install": {
+            "title": "Java-Installation",
+            "info": {
+              "vendor": "<b>Anbieter:</b> %1",
+              "arch": "<b>Architektur:</b> %1",
+              "path": "<b>Pfad:</b> %1",
+              "version": "<b>Version:</b> %1",
+              "to_be_downloaded": "<b>Wird heruntergeladen</b>"
+            },
+            "custom": {
+              "title": "Java-Installation für Profil „%1“ auswählen",
+              "actions": {
+                "refresh": "Aktualisieren",
+                "manage": "Java-Installationen verwalten",
+                "confirm": "Bestätigen"
+              }
+            },
+            "actions": {
+              "set_custom": "Eigene Installation auswählen"
+            },
+            "options": {
+              "use_default": "Standard-Java-Installation für die ausgewählte Version verwenden"
+            }
+          },
+          "memory": {
+            "title": "Arbeitsspeicher",
+            "min": "Minimal zugewiesener Arbeitsspeicher:",
+            "max": "Maximal zugewiesener Arbeitsspeicher:",
+            "notice": "<u>Wert des minimal zugewiesenen Arbeitsspeichers darf nicht größer als der des maximalen sein</u>",
+            "actions": {
+              "reset": "Zurücksetzen"
+            }
+          },
+          "jvm": {
+            "title": "JVM-Argumente",
+            "options": {
+              "separator": "Argumente durch Zeilenumbrüche statt durch Leerzeichen trennen"
+            }
+          }
+        },
+        "discord": {
+          "title": "Discord-RPC",
+          "override": "Standardeinstellungen überschreiben"
+        },
+        "logs": {
+          "title": "Protokolle",
+          "current": "Aktuell",
+          "not_running": "Spiel läuft nicht",
+          "options": {
+            "wrap": "Zeilenumbruch",
+            "color": "Farbe",
+            "compact_time": "Kompakte Zeitangabe"
+          },
+          "actions": {
+            "copy": "Kopieren"
+          }
+        },
+        "legacyfix": {
+          "title": "Legacy-Fix",
+          "disable": "Legacy-Fix deaktivieren"
+        },
+        "options": {
+          "title": "Sonstiges",
+          "account_override": {
+            "title": "Anderes Konto verwenden"
+          },
+          "custom_pvn": {
+            "title": "Benutzerdefinierte PVN"
+          },
+          "join_server": {
+            "title": "Beim Starten Server betreten"
+          },
+          "advanced": {
+            "title": "Erweitert",
+            "customize_json": "JSON anpassen",
+            "restore_json": "JSON wiederherstellen",
+            "edit_json": "JSON bearbeiten"
+          }
+        }
+      },
+      "actions": {
+        "cancel": "Abbrechen",
+        "save": "Speichern"
+      },
+      "loader_dialog": {
+        "title": "Mod-Loader für %1 installieren",
+        "loading": "Verfügbare Mod-Loader werden gesucht…",
+        "none_available": "Für Minecraft %1 sind keine Mod-Loader verfügbar.",
+        "loader": "Mod-Loader:",
+        "version": "Version:",
+        "auto_update": "Automatisch auf die empfohlene Version aktualisieren",
+        "install": "Installieren",
+        "recommended": "%1 (Empfohlen)"
+      }
+    },
+    "version": {
+      "list": {
+        "column": {
+          "version": "Version",
+          "type": "Typ",
+          "release_date": "Veröffentlicht am"
+        },
+        "load_failed": "Versionsliste konnte nicht geladen werden.\nInternetverbindung prüfen."
+      },
+      "filter": {
+        "phase": {
+          "title": "Entwicklungszyklus",
+          "pre_classic": "Pre-Classic",
+          "classic": "Classic",
+          "indev": "Indev",
+          "infdev": "Infdev",
+          "alpha": "Alpha",
+          "beta": "Beta",
+          "stable": "Vollversionen",
+          "oddballs": "Sonderversionen"
+        },
+        "type": {
+          "title": "Typ",
+          "release": "Vollversion",
+          "snapshot": "Entwicklungsversion",
+          "special": "Sonderversion",
+          "april_fools": "Aprilscherz-Versionen"
+        },
+        "rereleases": "Erneut veröffentlichte Versionen"
+      },
+      "search_placeholder": "Versionen suchen"
+    },
+    "create": {
+      "title": "Neues Profil erstellen",
+      "group": {
+        "label": "Gruppe:",
+        "no_group": "<Keine Gruppe>",
+        "name_placeholder": "Name der neuen Gruppe",
+        "actions": {
+          "add": "Gruppe hinzufügen",
+          "cancel": "Abbrechen"
+        }
+      },
+      "name": "Name:",
+      "failed": "Profil konnte nicht erstellt werden: %1",
+      "actions": {
+        "create": "Erstellen",
+        "create_and_edit": "Erstellen und bearbeiten >"
+      }
+    },
+    "view": {
+      "crashed": "Abgestürzt",
+      "actions": {
+        "add_group": {
+          "title": "Neue Gruppe hinzufügen",
+          "text": "Gruppenname:",
+          "add": "Hinzufügen",
+          "cancel": "Abbrechen"
+        },
+        "rename_group": {
+          "title": "Gruppe „%1“ umbenennen",
+          "text": "Neuer Gruppenname:",
+          "confirm": "Bestätigen",
+          "cancel": "Abbrechen"
+        },
+        "remove_group": {
+          "title": "Gruppe „%1“ entfernen",
+          "text": "Wie soll die Gruppe entfernt werden?",
+          "options": {
+            "just_group": "Nur die Gruppe löschen",
+            "group_instances": "Gruppe und Profile löschen",
+            "group_instances_files": "Gruppe, Profile einschließlich der zugehörigen Dateien auf dem Datenträger löschen"
+          },
+          "confirm": "Bestätigen",
+          "cancel": "Abbrechen"
+        },
+        "rename_instance": {
+          "title": "„%1“ umbenennen",
+          "text": "Neuer Name:",
+          "rename_dir": "Auch das Profilverzeichnis umbenennen",
+          "dir_conflict": "Ein Verzeichnis mit diesem Namen existiert bereits.",
+          "confirm": "Bestätigen",
+          "cancel": "Abbrechen"
+        },
+        "remove_instance": {
+          "title": "„%1“ entfernen",
+          "text": "Dieses Profil wirklich entfernen?",
+          "delete_files": "Alle Dateien dieses Profils unwiderruflich löschen",
+          "confirm": "Entfernen",
+          "cancel": "Abbrechen"
+        }
+      },
+      "tooltip": {
+        "add": "Neues Profil erstellen",
+        "add_group": "Neue Gruppe erstellen",
+        "open_folder": "Profilordner öffnen",
+        "edit": "Bearbeiten",
+        "remove": "Entfernen",
+        "import": "Profil importieren"
+      },
+      "join_banner": "Um \"%2\" beitreten zu können, muss ein Profil mit der Version \"%1\" verwendet werden.",
+      "menu": {
+        "play": "Spielen",
+        "play_menu": {
+          "join_server": "Server beitreten",
+          "demo": "Im Demo-Modus spielen"
+        },
+        "open_folder": "Profilordner öffnen",
+        "edit": "Bearbeiten",
+        "clone": "Duplizieren",
+        "export": "Exportieren",
+        "rename": "Umbenennen",
+        "remove": "Entfernen",
+        "new_group": "Neue Gruppe erstellen",
+        "import": "Profil importieren"
+      },
+      "import": {
+        "title": "Profil importieren",
+        "filter": "Profilexporte (*.zip)",
+        "progress": "Profil wird importiert…",
+        "unsupported_format": "Diese Datei ist kein Profilexport von MultiMC oder des Prism-Launchers.",
+        "unknown_version": "Die Minecraft-Version „%1“ ist im Betacraft-Launcher nicht verfügbar.",
+        "failed": "Das Profil konnte nicht importiert werden.",
+        "loader_version": "Mod-Loader-Version %1 wurde nicht gefunden. Stattdessen wird die empfohlene Version verwendet.",
+        "unsupported_components": "Folgende Komponenten werden nicht unterstützt und wurden übersprungen:\n%1"
+      }
+    }
+  },
+  "settings": {
+    "discord": {
+      "title": "Discord-RPC",
+      "enabled": "Aktiviert",
+      "general": "Allgemein",
+      "server": "Server",
+      "details": "Details:",
+      "state": "Status:",
+      "placeholders": "Platzhalter:",
+      "show_playtime": "Spielzeit",
+      "show_account": "Aktives Konto",
+      "show_address": "Server-Adresse",
+      "preview_elapsed": "Seit %1",
+      "hidden_server": "einem Server",
+      "default_details": "{instance}",
+      "default_state": "Minecraft {version}",
+      "default_server_state": "Spielt auf {server}"
+    },
+    "launcher": {
+      "title": "Launcher",
+      "language": "Sprache",
+      "theme": "Design",
+      "auto_update": "Automatisch nach Updates suchen",
+      "crash_reports": "Absturzberichte senden",
+      "crash_reports_tooltip": "Bei einem Absturz werden anonyme Absturzberichte gesendet."
+    },
+    "java": {
+      "title": "Java",
+      "installations": {
+        "download": "Java herunterladen:",
+        "column": {
+          "major": "Hauptversion",
+          "version": "Vollständige Version",
+          "arch": "Architektur",
+          "vendor": "Anbieter",
+          "path": "Speicherort"
+        },
+        "add_title": "Java-Installation importieren",
+        "actions": {
+          "copy_path": "Pfad zur ausführbaren Java-Datei kopieren",
+          "copy_all_info": "Alle Installationsinformationen kopieren",
+          "add": "Hinzufügen",
+          "remove": "Entfernen",
+          "download": "Herunterladen",
+          "cancel": "Abbrechen",
+          "refresh": "Aktualisieren"
+        },
+        "status": {
+          "downloading": "Wird heruntergeladen…",
+          "extracting": "Wird entpackt…"
+        }
+      }
+    },
+    "accounts": {
+      "title": "Konten",
+      "tooltip": {
+        "add": "Konto hinzufügen",
+        "refresh": "Konto-Token aktualisieren",
+        "remove": "Konto entfernen",
+        "manage_skins": "Skins und Umhänge verwalten"
+      },
+      "list": {
+        "column": {
+          "mc_username": "Benutzername",
+          "xbox_tag": "Xbox-Gamertag",
+          "uuid": "UUID"
+        },
+        "actions": {
+          "copy_mc_username": "Minecraft-Benutzernamen kopieren",
+          "copy_xbox_tag": "Xbox-Gamertag kopieren",
+          "copy_mc_uuid": "Minecraft-UUID kopieren",
+          "copy_all_info": "Alle Informationen kopieren"
+        }
+      },
+      "empty": {
+        "title": "Noch keine Konten",
+        "description": "Mit einem Microsoft-Konto anmelden, mit dem Minecraft gekauft wurde.",
+        "add": "Konto hinzufügen"
+      },
+      "prompt": {
+        "fail": {
+          "refresh": "Authentifizierung des Kontos „%1“ ist fehlgeschlagen. Vermutlich ist die Sitzung abgelaufen. Bitte erneut anmelden.",
+          "unavailable": "Die Authentifizierung des Kontos „%1“ ist fehlgeschlagen, da der Authentifizierungsdienst von Microsoft vorübergehend nicht verfügbar ist. Eventuell können Server nicht betreten werden.",
+          "offline": "Authentifizierung des Kontos „%1“ ist auf Grund einer fehlenden Internetverbindung fehlgeschlagen.",
+          "generic": "Authentifizierung fehlgeschlagen%1",
+          "unknown": "Authentifizierung ist aus einem unbekannten Grund fehlgeschlagen: %1. betacraft.log auf mögliche Hinweise zur Ursache prüfen. Im Zweifelsfall die Protokolldatei den Entwicklern zukommen lassen."
+        },
+        "refresh": {
+          "title": "Microsoft-Konto",
+          "heading": "%1 wird aktualisiert",
+          "heading_count": "%1 wird aktualisiert (%2 von %3)"
+        },
+        "microsoft": {
+          "title": "Microsoft-Konto verknüpfen",
+          "instruction1": "Zum Fortfahren folgende Webseite öffnen:",
+          "instruction2": "und zur Anmeldung folgenden Code eingeben:",
+          "time_remaining": "Verbleibende Zeit: %1",
+          "status": {
+            "requesting_code": "Anmeldecode wird angefordert…",
+            "waiting_for_user": "Warte auf Anmeldung…",
+            "authenticating_microsoft": "Authentifizierung bei Microsoft…",
+            "authenticating_xbox_live": "Authentifizierung bei Xbox Live…",
+            "authenticating_minecraft": "Authentifizierung bei Minecraft…",
+            "fetching_xbox_profile": "Xbox-Profil wird abgerufen…",
+            "fetching_minecraft_profile": "Minecraft-Profil wird abgerufen…",
+            "complete": "Anmeldung abgeschlossen.",
+            "expired": "Anmeldecode abgelaufen.",
+            "canceling": "Anmeldung wird abgebrochen…"
+          },
+          "actions": {
+            "copy": "Code kopieren"
+          }
+        }
+      }
+    }
+  },
+  "about": {
+    "tabs": {
+      "about": "Über Betacraft",
+      "credits": "Mitwirkende",
+      "license": "Lizenz"
+    },
+    "links": {
+      "website": "Webseite",
+      "github": "GitHub",
+      "discord": "Discord",
+      "patreon": "Patreon"
+    }
+  },
+  "server_list": {
+    "tooltip": {
+      "refresh": "Server-Liste aktualisieren",
+      "add_server": "Eigenen Server hinzufügen"
+    },
+    "filter": {
+      "search_placeholder": "Server suchen",
+      "version_all": "Alle Versionen",
+      "category": {
+        "all": "Alle Entwicklungszyklen",
+        "classic": "Classic",
+        "indev": "Indev",
+        "infdev": "Infdev",
+        "alpha": "Alpha",
+        "beta": "Beta",
+        "release": "Vollversionen"
+      }
+    },
+    "status": {
+      "loading": "Server-Liste wird geladen…"
+    },
+    "favorites": "Favoriten",
+    "entry": {
+      "join": "Beitreten",
+      "link_instance": "Mit Profil verknüpfen",
+      "unlink_instance": "Verknüpfung mit Profil \"%1\" aufheben",
+      "favorite": "Zu Favoriten hinzufügen",
+      "unfavorite": "Aus Favoriten entfernen",
+      "copy_address": "Server-Adresse kopieren",
+      "copy_info": "Server-Infos kopieren",
+      "edit": "Bearbeiten",
+      "remove": "Entfernen",
+      "online_mode": "Online-Modus",
+      "offline_mode": "Offline-Modus",
+      "no_player_data": "<Keine Spielerdaten verfügbar>",
+      "modded_version": "%1 (modifiziert)",
+      "join_modded_unsupported": "Mod-Server können mit dieser Version des Betacraft-Launchers nicht betreten werden. Bitte den Launcher aktualisieren.",
+      "star_add": "Zu Favoriten hinzufügen",
+      "star_remove": "Aus Favoriten entfernen",
+      "open_link": {
+        "title": "Link öffnen",
+        "text": "Diese URL im Browser öffnen?\n\n%1"
+      }
+    },
+    "add_local": {
+      "add_title": "Eigenen Server hinzufügen",
+      "edit_title": "Eigenen Server bearbeiten",
+      "name": "Name: <span style='color: red;'>*</span>",
+      "name_placeholder": "Mein Server",
+      "address": "Server-Adresse: <span style='color: red;'>*</span>",
+      "address_placeholder": "server.beispiel.de",
+      "description": "Beschreibung:",
+      "description_placeholder": "Beschreibung (Optional)",
+      "icon": "Server-Thumbnail:",
+      "icon_select_title": "Thumbnail auswählen",
+      "version": "Version: <span style='color: red;'>*</span>",
+      "error_title": "Fehler",
+      "image_error": "Ausgewähltes Bild konnte nicht geladen werden.",
+      "validation_title": "Ungültige Eingabe",
+      "address_required": "Eine Server-Adresse muss angegeben werden.",
+      "version_required": "Eine Version muss ausgewählt werden.",
+      "actions": {
+        "add": "Server hinzufügen",
+        "save": "Speichern",
+        "cancel": "Abbrechen",
+        "choose_icon": "PNG-Bilddatei auswählen"
+      }
+    }
+  },
+  "launching": {
+    "fail": "Start fehlgeschlagen!\n Siehe Fehler: %1",
+    "java_download_fail": "Die Standard-Java-Version %1 (%2) für die Minecraft-Version %3 konnte nicht heruntergeladen werden"
+  },
+  "onboarding": {
+    "language": {
+      "title": "Sprache",
+      "description": "Gewünschte Sprache auswählen. Übersetzungen sind eventuell nicht 100 % akkurat.",
+      "column": {
+        "name": "Sprache",
+        "code": "Sprach-Code"
+      }
+    },
+    "preferences": {
+      "title": "Einstellungen",
+      "description": "Dies kann später wieder in den Einstellungen geändert werden.",
+      "auto_update": {
+        "label": "Automatisch nach Updates suchen",
+        "description": "Vor der Installation wird eine Bestätigung angefordert."
+      },
+      "crash_reports": {
+        "label": "Absturzberichte senden",
+        "description": "Bei einem Absturz werden anonyme Absturzberichte gesendet."
+      }
+    },
+    "migration": {
+      "title": "Datenumzug",
+      "description": "Profile und Konten aus anderen Launchern übernehmen.",
+      "add_installation_picker_title": "Eine %1-Installation auswählen",
+      "column": {
+        "version": "Version",
+        "uuid": "UUID",
+        "location": "Pfad",
+        "status": "Status"
+      },
+      "status": {
+        "found": "Gefunden",
+        "missing": "Nicht gefunden"
+      },
+      "empty": {
+        "missing": {
+          "title": "Keine Installation gefunden",
+          "description": "Falls Installationen woanders gespeichert wurden, können diese manuell hinzugefügt werden."
+        },
+        "nothing": {
+          "title": "Keine Daten zur Übernahme gefunden",
+          "description": "Diese Installation enthält weder Profile noch Konten."
+        }
+      },
+      "issues": {
+        "title": "Probleme bei der Übernahme einiger Profile",
+        "failed": "Folgende Profile konnten nicht übernommen werden. Keine Änderungen vorgenommen:\n%1",
+        "incomplete": "Folgende Profile wurden übernommen, jedoch konnten einige ihrer Komponenten oder Dateien nicht übernommen werden:\n%1"
+      },
+      "actions": {
+        "add_installation": "Installation hinzufügen",
+        "remove_installation": "Installation entfernen"
+      },
+      "options": {
+        "instances": "Profile",
+        "microsoft_accounts": "Konten",
+        "move": "Originaldaten nach der Übernahme unwiderruflich löschen"
+      }
+    },
+    "accounts": {
+      "title": "Konten",
+      "description": "Ein Konto kann jetzt oder später über die Einstellungen hinzugefügt werden."
+    },
+    "progress": {
+      "title": "Datenübernahme wird vorbereitet…"
+    },
+    "actions": {
+      "back": "Zurück",
+      "next": "Weiter",
+      "finish": "Fertigstellen"
+    }
+  },
+  "bottom_bar": {
+    "actions": {
+      "play": "Spielen",
+      "kill": "Beenden erzwingen"
+    },
+    "status": {
+      "running": "Spiel läuft…",
+      "played_for": "Spielzeit: %1",
+      "group_instances": "Profile: %1",
+      "launch_stages": {
+        "preparing": "Wird vorbereitet…",
+        "launching": "Wird gestartet…",
+        "downloading": "Wird heruntergeladen…",
+        "failed": "Fehlgeschlagen!"
+      }
+    },
+    "kill_dialog": {
+      "title": "Beenden des Spiels erzwingen?",
+      "text": "Beenden von „%1“ wirklich erzwingen? Nicht gespeicherter Spielfortschritt geht verloren."
+    }
+  },
+  "status": {
+    "loading": "Wird geladen…",
+    "download_progress": "Wird heruntergeladen: %1 / %2",
+    "java_downloading": "Java wird heruntergeladen…",
+    "java_download_progress": "Java wird heruntergeladen: %1 / %2",
+    "changelog_failed": "Änderungsliste konnte nicht geladen werden."
+  },
+  "offline": {
+    "title": "Keine Internetverbindung",
+    "text": "Einige Funktionen sind erst nach Wiederherstellung der Internetverbindung verfügbar."
+  },
+  "support": {
+    "title": "Zufrieden mit Betacraft?",
+    "text": "Betacraft ist kostenlos…\n…und kann über Patreon unterstützt werden! :)",
+    "actions": {
+      "open": "Patreon",
+      "never": "Nicht erneut anzeigen"
+    }
+  },
+  "updater": {
+    "available": {
+      "title": "Update verfügbar",
+      "text": "Update auf Version %1 ist verfügbar (Derzeit: %2).\n\nHerunterladen und neu starten?",
+      "move_required": "Update auf Version %1 ist verfügbar (Derzeit: %2).\n\nFür die automatische Aktualisierung muss Betacraft aus dem Downloads-Ordner verschoben werden.",
+      "not_writable": "Update auf Version %1 ist verfügbar (Derzeit: %2).\n\nBetacraft kann in diesem Ordner nicht aktualisiert werden."
+    },
+    "downloading": {
+      "title": "Betacraft wird aktualisiert",
+      "text": "Update wird heruntergeladen…",
+      "cancel": "Abbrechen"
+    },
+    "failed": {
+      "title": "Aktualisieren fehlgeschlagen",
+      "download": "Update konnte nicht heruntergeladen werden.",
+      "install": "Update konnte nicht installiert werden.",
+      "relaunch": "Update erfolgreich installiert. Der Neustart ist jedoch fehlgeschlagen. Bitte Betacraft manuell neu starten."
+    }
+  }
+}
