@@ -455,6 +455,10 @@
     }
   },
   "server_list": {
+    "recommended_client": {
+      "title": "Beta Evolutions recommended",
+      "text": "%1 recommends playing on Beta Evolutions, an enhanced client for Beta 1.7.3.\n\nCreate a Beta Evolutions instance and join with it?"
+    },
     "tooltip": {
       "refresh": "Refresh server list",
       "add_server": "Add local server"

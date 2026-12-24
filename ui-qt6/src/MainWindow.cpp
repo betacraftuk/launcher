@@ -5,11 +5,14 @@
 #include "Game.hpp"
 #include "i18n/i18n.hpp"
 #include "instance/InstanceList.hpp"
+#include "loader/BetaEvolutions.hpp"
 #include "network/Networking.hpp"
+#include "server/BetaEvolutionsServers.hpp"
 #include "server/ServerListLocal.hpp"
 #include "theme/icons/Icons.hpp"
 #include "updater/LauncherUpdater.hpp"
 #include "widget/instances/InstancesViewWidget.hpp"
+#include "widget/MessageDialog.hpp"
 
 QTabWidget *MainWindow::_menu;
 BottomWidget *MainWindow::_bottomWidget;
@@ -275,6 +278,34 @@ void MainWindow::processAccountRefreshFailForUsername(const std::string &key, co
     _settingsWidget->_accountsWidget->populateAccTreeView();
 }
 
+static const char *const BETA_EVOLUTIONS_UID = "betaevolutions";
+
+static std::string findBetaEvolutionsInstance() {
+    for (const auto &instance : core::InstanceList::getInstances()) {
+        if (instance.getLoaderUid() == BETA_EVOLUTIONS_UID && instance.getVersion() == core::BetaEvolutions::MINECRAFT_VERSION) {
+            return instance.getPath();
+        }
+    }
+    return "";
+}
+
+static std::string createBetaEvolutionsInstance() {
+    core::Instance instance("Beta Evolutions V2", "", core::BetaEvolutions::MINECRAFT_VERSION);
+    instance.setLoader(BETA_EVOLUTIONS_UID, "");
+
+    try {
+        instance.create();
+    } catch (std::invalid_argument &e) {
+        MessageDialog::warning(i18n::translate("instance.create.failed").arg(e.what()));
+        return "";
+    }
+
+    QPixmap(":/icons/loaders/betaevolutions.png").save(QString::fromStdString(instance.getDirectory()) + "instance_icon.png", "PNG");
+    core::InstanceList::addGroup(std::make_shared<core::InstanceGroup>(instance.getPath()));
+    core::InstanceList::update();
+    return instance.getPath();
+}
+
 void MainWindow::onJoinServer(const QString &address, const QString &version, const QString &pvn) {
     if (_instanceViewWidget->isInJoinMode()) {
         return;
@@ -295,6 +326,30 @@ void MainWindow::onJoinServer(const QString &address, const QString &version, co
             return;
         }
         // linked instance no longer exists - fall through to normal flow
+    }
+
+    static bool declinedBetaEvolutions = false;
+    const auto evolutionsServer = core::findBetaEvolutionsServer(address.toStdString());
+    if (evolutionsServer != nullptr && version == core::BetaEvolutions::MINECRAFT_VERSION) {
+        auto path = findBetaEvolutionsInstance();
+        if (path.empty() && !declinedBetaEvolutions) {
+            if (MessageDialog::question(this, i18n::translate("server_list.recommended_client.title"),
+                    i18n::translate("server_list.recommended_client.text").arg(evolutionsServer->name))) {
+                path = createBetaEvolutionsInstance();
+            } else {
+                // asked once per session, the vanilla flow below takes over from here
+                declinedBetaEvolutions = true;
+            }
+        }
+
+        if (!path.empty()) {
+            core::ServerListLocal::setInstanceForServer(address.toStdString(), path);
+            core::InstanceList::setSelected(path);
+            QMetaObject::invokeMethod(_instanceViewWidget, "onInstanceAdded");
+            _bottomWidget->onInstanceSelected();
+            _bottomWidget->onPlayClicked(address.toStdString());
+            return;
+        }
     }
 
     const auto selected = core::InstanceList::getSelected();

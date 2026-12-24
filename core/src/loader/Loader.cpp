@@ -11,6 +11,7 @@
 #include "../util/JsonUtils.hpp"
 #include "../util/StringUtils.hpp"
 #include "../version/VersionList.hpp"
+#include "BetaEvolutions.hpp"
 #include "ForgeInstaller.hpp"
 
 #ifndef LOADERS_URL
@@ -33,7 +34,7 @@
 namespace core {
 std::vector<Loader::Info> Loader::list() {
     return {{"fabric", "Fabric"}, {"legacyfabric", "Legacy Fabric"}, {"babric", "Babric"}, {"ornithe", "Ornithe"}, {"forge", "Forge"},
-        {"neoforge", "NeoForge"}, {"risugami", "ModLoader"}};
+        {"neoforge", "NeoForge"}, {"risugami", "ModLoader"}, {"betaevolutions", "Beta Evolutions"}};
 }
 
 std::string Loader::getFabricMeta(const std::string &uid) {
@@ -195,6 +196,10 @@ std::vector<std::string> Loader::fetchVersions(const std::string &uid, const std
                 return stringutils::version_less(b, a);
             });
         }
+    } else if (uid == "betaevolutions") {
+        if (minecraftVersion == BetaEvolutions::MINECRAFT_VERSION) {
+            versions = BetaEvolutions::getVersions();
+        }
     } else {
         for (const auto &entry : getHostedVersions(uid)) {
             if (entry.value("minecraft", "") == minecraftVersion) {
@@ -246,7 +251,7 @@ std::string Loader::getRecommended(const std::string &uid, const std::string &re
                 return version;
             }
         }
-    } else {
+    } else if (uid != "betaevolutions") {
         for (const auto &entry : getHostedVersions(uid)) {
             if (entry.value("minecraft", "") == minecraftVersion && entry.value("recommended", false)) {
                 return entry.value("version", "");
@@ -639,6 +644,8 @@ std::string Loader::resolveProfile(const std::string &uid, const std::string &mi
         error = ForgeInstaller::resolve(FORGE_MAVEN + version + "/forge-" + version + "-installer.jar", path, profile);
     } else if (uid == "neoforge") {
         error = ForgeInstaller::resolve(NEOFORGE_MAVEN + version + "/neoforge-" + version + "-installer.jar", path, profile);
+    } else if (uid == "betaevolutions") {
+        error = BetaEvolutions::resolve(version, profile);
     } else {
         error = resolveHosted(uid, minecraftVersion, version, profile);
     }
@@ -683,6 +690,21 @@ std::string Loader::prepare(Game::LaunchContext &data) {
             }
         }
         data.loader["libraries"] = libraries;
+    }
+
+    if (data.loader.contains("removeLibraries") && data.version.contains("libraries") && data.version["libraries"].is_array()) {
+        auto &libraries = data.version["libraries"];
+        for (auto it = libraries.begin(); it != libraries.end();) {
+            const auto name = it->value("name", "");
+            bool removed = false;
+            for (const auto &prefix : data.loader["removeLibraries"]) {
+                if (prefix.is_string() && stringutils::starts_with(name, prefix.get<std::string>())) {
+                    removed = true;
+                    break;
+                }
+            }
+            it = removed ? libraries.erase(it) : it + 1;
+        }
     }
 
     merge(data.version, data.loader);
