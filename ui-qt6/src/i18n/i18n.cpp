@@ -13,7 +13,7 @@ json i18n::langJson;
 json i18n::langMap;
 
 void i18n::init() {
-    std::string workDir = core::FileSystem::applicationSupportPath;
+    std::string workDir = core::FileSystem::getWorkingDirectory();
 
     if (std::string pathToLangMap = workDir + "/lang/languages.json"; core::FileSystem::exists(pathToLangMap)) {
         std::ifstream langMapFile(pathToLangMap);
